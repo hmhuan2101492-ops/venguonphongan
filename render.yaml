@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: phong-an
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: TZ
+        value: Asia/Ho_Chi_Minh
+      - key: DATABASE_URL
+        sync: false
+      - key: STAFF_PASSWORD
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
