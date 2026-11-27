@@ -96,7 +96,10 @@ function act(me, a) {
     const b = { id: 0, name, guests, phone: (a.phone || '').trim(), date: a.date || today(), time: a.time || nowHM(), note: (a.note || '').trim(), room: '', status: 'Hàng chờ', ownerName: me.name, created: Date.now() };
     if (mode === 'now') { b.date = today(); b.time = nowHM(); }
     else if (!/^\d{2}:\d{2}$/.test(b.time)) return { error: 'Nhập giờ đặt.' };
-    if (mode === 'book' && (b.date < today() || (b.date === today() && !db.settings.allowToday))) return { error: 'Ngày đặt phòng phải LỚN HƠN ngày hiện tại. Khách đang có mặt: dùng nút "Có khách".' };
+    if (mode === 'book') {
+      if (b.date < today()) return { error: 'Ngày đặt phòng đã qua.' };
+      if (b.date === today() && b.time <= nowHM()) return { error: `Đặt trong hôm nay thì GIỜ ĐẶT phải lớn hơn giờ hiện tại (${nowHM()}).\nKhách đến ngay: dùng nút "Xếp ngay".` };
+    }
     if (mode === 'wait' && b.date < today()) return { error: 'Ngày không hợp lệ.' };
     if (mode !== 'wait') {
       const p = pickRoom(me, b.date, guests, a.room, a.force); if (!p.r) return p;
@@ -107,6 +110,7 @@ function act(me, a) {
     if (!B) return { error: 'Không tìm thấy.' };
     const guests = parseInt(a.guests, 10) || B.guests; let rn = B.room;
     if (B.room && (a.room !== B.room || guests !== B.guests)) { const p = pickRoom(me, B.date, guests, a.room || B.room, a.force, B.id); if (!p.r) return p; rn = p.r.name; }
+    if (a.time && a.time !== B.time && B.status === 'Đã đặt' && B.date === today() && a.time <= nowHM()) return { error: `Giờ đặt mới phải lớn hơn giờ hiện tại (${nowHM()}).` };
     Object.assign(B, { name: (a.name || B.name).trim(), guests, phone: (a.phone || '').trim(), time: a.time || B.time, note: (a.note || '').trim(), room: rn });
   } else if (a.type === 'status') {
     if (!B) return { error: 'Không tìm thấy.' };
@@ -129,7 +133,7 @@ function act(me, a) {
     else return { error: 'Thao tác không hợp lệ.' };
   } else if (a.type === 'settings') {
     if (!admin) return { error: 'Chỉ Admin được đổi cài đặt.' };
-    db.settings = { hold: Math.min(12, Math.max(0.25, +a.hold || 1)), allowToday: !!a.allowToday, maxUsers: Math.min(50, Math.max(1, parseInt(a.maxUsers, 10) || 10)) };
+    db.settings = { hold: Math.min(12, Math.max(0.25, +a.hold || 1)), maxUsers: Math.min(50, Math.max(1, parseInt(a.maxUsers, 10) || 10)) };
   } else return { error: 'Thao tác không hợp lệ.' };
   save(); return { ok: 1 };
 }
