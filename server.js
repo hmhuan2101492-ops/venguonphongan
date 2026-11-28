@@ -2,6 +2,14 @@
 const http = require('http'), fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
 const FILE = path.join(__dirname, 'data.json'), PORT = process.env.PORT || 3000;
 const ACTIVE = ['Đã đặt', 'Đang hoạt động'];
+const APP_VERSION = 5;
+// Giao diện thường nằm ở public/. Nếu file index.html mới lỡ nằm ở thư mục gốc hoặc thư mục phong-an/, vẫn chọn bản MỚI NHẤT (theo số phiên bản trong file).
+const verOf = f => { try { const m = fs.readFileSync(f, 'utf8').match(/app-version" content="(\d+)/); return m ? +m[1] : 0; } catch (e) { return -1; } };
+let PUBDIRS = [path.join(__dirname, 'public'), __dirname, path.join(__dirname, 'phong-an', 'public'), path.join(__dirname, 'phong-an')]
+  .filter(d => fs.existsSync(path.join(d, 'index.html'))).sort((a, b) => verOf(path.join(b, 'index.html')) - verOf(path.join(a, 'index.html')));
+if (!PUBDIRS.length) PUBDIRS = [path.join(__dirname, 'public')];
+const PAGE_VER = verOf(path.join(PUBDIRS[0], 'index.html'));
+const ALLOW = new Set(['index.html', 'logo.png', 'manifest.json', 'sw.js', 'icon-192.png', 'icon-512.png', 'icon-maskable.png']);
 
 // ---- Phòng & giới hạn số khách: 9,15 (siêu lớn): 40–50 | 10: 10–18 (ưu tiên 15–18) | còn lại 3–12
 const ROOMS = [1,2,3,4,5,6,7,9,10,11,12,13,14,15,16,17,18,19].map(n => ({ name: 'PHÒNG ' + n, n, ...(n === 9 || n === 15 ? { min: 40, max: 50, huge: 1 } : n === 10 ? { min: 10, max: 18, pref: 15 } : { min: 3, max: 12 }) }));
@@ -178,11 +186,12 @@ function xlsx(rows) {
 }
 
 // ---- HTTP
-const MIME = { '.html': 'text/html', '.json': 'application/json', '.js': 'text/javascript', '.png': 'image/png' }, PUB = path.join(__dirname, 'public');
+const MIME = { '.html': 'text/html', '.json': 'application/json', '.js': 'text/javascript', '.png': 'image/png' };
 const server = http.createServer((req, res) => {
   const send = (code, type, body, extra) => { res.writeHead(code, { 'Content-Type': type + (/^(image|application\/vnd)/.test(type) ? '' : '; charset=utf-8'), ...extra }); res.end(body); };
   const json = (c, o) => send(c, 'application/json', JSON.stringify(o)), url = req.url.split('?')[0];
   if (url === '/healthz') return send(200, 'text/plain', 'ok');
+  if (url === '/version') return json(200, { server: APP_VERSION, page: PAGE_VER, ok: APP_VERSION === PAGE_VER, pageFolder: path.relative(__dirname, PUBDIRS[0]) || '(thư mục gốc)', started: new Date(Date.now() - process.uptime() * 1000).toISOString() });
   if (url.startsWith('/api/')) {
     const body = cb => { let s = ''; req.on('data', c => s += c); req.on('end', () => { try { cb(JSON.parse(s || '{}')); } catch (e) { json(400, { error: 'Dữ liệu lỗi' }); } }); };
     if (url === '/api/login' && req.method === 'POST') return body(a => json(200, login(a, req.headers['x-forwarded-for'] || req.socket.remoteAddress)));
@@ -197,11 +206,12 @@ const server = http.createServer((req, res) => {
     if (url === '/api/act' && req.method === 'POST') return body(a => json(200, act(me, a)));
     return json(404, {});
   }
-  const f = path.join(PUB, url === '/' ? 'index.html' : path.normalize(url));
-  if (!f.startsWith(PUB) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return send(404, 'text/plain', 'Not found');
-  send(200, MIME[path.extname(f)] || 'application/octet-stream', fs.readFileSync(f));
+  const name = url === '/' ? 'index.html' : url.slice(1), f = ALLOW.has(name) && PUBDIRS.map(d => path.join(d, name)).find(p => fs.existsSync(p));
+  if (!f) return send(404, 'text/plain', 'Not found');
+  send(200, MIME[path.extname(f)] || 'application/octet-stream', fs.readFileSync(f), { 'Cache-Control': name.endsWith('.png') ? 'public, max-age=86400' : 'no-store' });
 });
 init().then(() => {
+  console.log(`Phiên bản máy chủ ${APP_VERSION} · giao diện v${PAGE_VER} lấy từ: ${path.relative(__dirname, PUBDIRS[0]) || '(thư mục gốc)'}`);
   setInterval(tick, 60000); tick();
   server.listen(PORT, '0.0.0.0', () => { console.log('\n=== HỆ THỐNG ĐẶT PHÒNG ĐANG CHẠY ===\nhttp://localhost:' + PORT); for (const l of Object.values(os.networkInterfaces()).flat()) if (l.family === 'IPv4' && !l.internal) console.log('Máy khác cùng WiFi: http://' + l.address + ':' + PORT); });
 }).catch(e => { console.error('Không khởi động được:', e.message); process.exit(1); });
