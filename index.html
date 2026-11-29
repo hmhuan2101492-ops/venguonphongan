@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quán ăn gia đình Về Nguồn – Đặt phòng</title><link rel="manifest" href="/manifest.json"><meta name="app-version" content="8"><meta name="theme-color" content="#1C4587"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Quán ăn gia đình Về Nguồn – Đặt phòng</title><link rel="manifest" href="/manifest.json"><meta name="app-version" content="9"><meta name="theme-color" content="#1C4587"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <style>
 :root{--blue:#4A86E8;--cream:#FFF2CC;--hd:#C9DAF8;--g:#2E9E57;--o:#F28C00;--r:#D93025;--dk:#1C4587}
 *{box-sizing:border-box}body{margin:0;font:14px Arial,sans-serif;background:#f4f6fb;color:#111}[hidden]{display:none!important}
@@ -63,7 +63,7 @@ html{-webkit-text-size-adjust:100%}body{overflow-x:hidden;padding:env(safe-area-
 <div id="cfgx"></div></section>
 <section id="ntf" hidden><div id="nl"></div><h3>Thông báo đã xử lý <button class="btn w" id="ncl">🧹 Dọn dẹp</button></h3><div id="nh"></div></section>
 </main></div>
-<div id="ver" style="text-align:center;font-size:11px;color:#888;padding:10px">Phiên bản 8</div>
+<div id="ver" style="text-align:center;font-size:11px;color:#888;padding:10px">Phiên bản 9</div>
 <div id="modal" hidden><div id="mb"></div></div>
 <script>
 const $=s=>document.querySelector(s),ACT=['Đã đặt','Đang hoạt động'],esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -110,8 +110,8 @@ window.assign=(id,p)=>act({type:'assign',id,room:$('#'+(p||'as')+id).value});
 window.cancelW=id=>confirm('Hủy khách chờ này?')&&act({type:'status',id,status:'Hủy'});
 // ---- cửa sổ
 const M=$('#modal'),MB=$('#mb'),closeM=()=>{M.hidden=true};window.closeM=closeM;M.onclick=e=>{if(e.target===M)closeM()};
-const fields=b=>`<label>Tên khách (không bắt buộc)</label><input id="m_n" value="${esc(b?.name)}"><label>Số lượng khách *</label><input id="m_g" type="number" min="1" max="50" value="${b?.guests||''}"><label>Giờ đặt <small>(khách chờ: bỏ trống nếu không hẹn giờ)</small></label><input id="m_t" type="time" value="${b&&(b.status!=='Hàng chờ'||b.timed)?b.time:''}"><label>SĐT (nếu có)</label><input id="m_p" value="${esc(b?.phone)}"><label>Ghi chú</label><textarea id="m_o" rows="2">${esc(b?.note)}</textarea>`;
-const val=()=>({name:$('#m_n').value,guests:$('#m_g').value,time:$('#m_t').value,phone:$('#m_p').value,note:$('#m_o').value});
+const fields=b=>`<label>Tên khách (không bắt buộc)</label><input id="m_n" value="${esc(b?.name)}"><label>Nhân viên booking <small>(bỏ trống = tên đăng nhập)</small></label><input id="m_s" placeholder="${esc(S.me.name)}" value="${esc(b?.ownerName)}"><label>Số lượng khách *</label><input id="m_g" type="number" min="1" max="50" value="${b?.guests||''}"><label>Giờ đặt <small>(khách chờ: bỏ trống nếu không hẹn giờ)</small></label><input id="m_t" type="time" value="${b&&(b.status!=='Hàng chờ'||b.timed)?b.time:''}"><label>SĐT (nếu có)</label><input id="m_p" value="${esc(b?.phone)}"><label>Ghi chú</label><textarea id="m_o" rows="2">${esc(b?.note)}</textarea>`;
+const val=()=>({name:$('#m_n').value,staff:$('#m_s').value,guests:$('#m_g').value,time:$('#m_t').value,phone:$('#m_p').value,note:$('#m_o').value});
 const go=async a=>{const r=await act(a);if(r&&r.ok)closeM()};
 window.openBook=(pre,waitOnly)=>{
  MB.innerHTML=`<h2>${waitOnly?'⏳ Thêm khách chờ':'＋ Đặt phòng / nhận khách'}</h2><label>Ngày</label><input id="m_d" type="date" value="${day}" min="${S.today}"><div class="hint" id="th"></div>${fields(null)}
@@ -156,9 +156,9 @@ function renderManage(force){if(!S)return;const g=document.activeElement;if(!for
 $('#newm').onclick=()=>openBook('');$('#mday').onchange=()=>renderManage(true);$('#mall').onchange=()=>renderManage(true);
 // ---- xếp chồng/ghép
 window.openStack=A=>{const lim=mn(A.time)-60,h2=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),td=A.date===S.today;
- MB.innerHTML=`<h2>➕ Xếp chồng/Ghép – ${A.room}</h2><div class="late-box">Khách A: <b>${esc(A.name)}</b> đặt <b>${A.time}</b> ngày ${fmt(A.date)}.<br>Khách ghép phải <b>CHECK-OUT chậm nhất ${h2(lim)}</b> (trước khách A 1 giờ).</div><label>Tên khách (không bắt buộc)</label><input id="s_n"><label>Số lượng khách *</label><input id="s_g" type="number" min="1" max="50"><label>Giờ check-in${td?' (bỏ trống nếu bấm "Check-in ngay")':''}</label><input id="s_i" type="time"><label>Giờ check-out *</label><input id="s_o" type="time" value="${h2(Math.max(0,lim))}"><label>SĐT</label><input id="s_p"><label>Ghi chú</label><textarea id="s_t" rows="2"></textarea>
+ MB.innerHTML=`<h2>➕ Xếp chồng/Ghép – ${A.room}</h2><div class="late-box">Khách A: <b>${esc(A.name)}</b> đặt <b>${A.time}</b> ngày ${fmt(A.date)}.<br>Khách ghép phải <b>CHECK-OUT chậm nhất ${h2(lim)}</b> (trước khách A 1 giờ).</div><label>Tên khách (không bắt buộc)</label><input id="s_n"><label>Nhân viên booking <small>(bỏ trống = tên đăng nhập)</small></label><input id="s_s" placeholder="${esc(S.me.name)}"><label>Số lượng khách *</label><input id="s_g" type="number" min="1" max="50"><label>Giờ check-in${td?' (bỏ trống nếu bấm "Check-in ngay")':''}</label><input id="s_i" type="time"><label>Giờ check-out *</label><input id="s_o" type="time" value="${h2(Math.max(0,lim))}"><label>SĐT</label><input id="s_p"><label>Ghi chú</label><textarea id="s_t" rows="2"></textarea>
  <div class="row">${td?'<button class="btn r" id="s_now">⚡ Check-in ngay</button>':''}<button class="btn o" id="s_bk">Đặt trước</button><button class="btn w" onclick="closeM()">Đóng</button></div>`;
- const v=m=>({type:'stack',on:A.id,mode:m,name:$('#s_n').value,guests:$('#s_g').value,time:$('#s_i').value,out:$('#s_o').value,phone:$('#s_p').value,note:$('#s_t').value});
+ const v=m=>({type:'stack',on:A.id,mode:m,name:$('#s_n').value,staff:$('#s_s').value,guests:$('#s_g').value,time:$('#s_i').value,out:$('#s_o').value,phone:$('#s_p').value,note:$('#s_t').value});
  $('#s_bk').onclick=()=>go(v('book'));if($('#s_now'))$('#s_now').onclick=()=>go(v('now'));M.hidden=false};
 // ---- tab THÔNG BÁO
 function renderAlerts(){const A=S.alerts||[],P=A.filter(a=>a.pri);$('#bdg').textContent=A.length;$('#bdg').hidden=!A.length;document.title=(A.length?'('+A.length+') ':'')+'Về Nguồn – Đặt phòng';
@@ -201,7 +201,7 @@ $('#exp').onclick=async()=>{const r=await api('/api/export');const u=URL.createO
 $('#saveS').onclick=async()=>{const r=await act({type:'settings',hold:$('#hold').value,maxUsers:$('#maxu').value});if(r.ok)toast('Đã lưu cài đặt')};
 $('#clean').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;const deep=v==='deep';
  if(confirm(deep?'DỌN DẸP SÂU: xóa TOÀN BỘ lượt đặt phòng, khách chờ và lịch sử. Không thể hoàn tác!':'Xóa lịch sử đã chọn? Không thể hoàn tác.')&&(!deep||prompt('Gõ XOA để xác nhận dọn dẹp sâu:')==='XOA'))act({type:'cleanup',scope:v})};
-fetch('/version',{cache:'no-store'}).then(r=>r.json()).then(v=>{const e=$('#ver');if(v.server!==8||v.page!==8){e.style.color='#D93025';e.style.fontWeight='bold';e.textContent=`⚠ Phiên bản không khớp: trang 8 · máy chủ ${v.server} · file giao diện ${v.page}. Hãy kiểm tra lại các file trên GitHub rồi Deploy lại trên Render.`}else e.textContent='Phiên bản 8 · đã cập nhật đầy đủ'}).catch(()=>{const e=$('#ver');e.style.color='#D93025';e.style.fontWeight='bold';e.textContent='⚠ Máy chủ đang chạy BẢN CŨ (chưa có /version): file server.js trên GitHub chưa được cập nhật hoặc Render chưa Deploy bản mới.'});
+fetch('/version',{cache:'no-store'}).then(r=>r.json()).then(v=>{const e=$('#ver');if(v.server!==9||v.page!==9){e.style.color='#D93025';e.style.fontWeight='bold';e.textContent=`⚠ Phiên bản không khớp: trang 9 · máy chủ ${v.server} · file giao diện ${v.page}. Hãy kiểm tra lại các file trên GitHub rồi Deploy lại trên Render.`}else e.textContent='Phiên bản 9 · đã cập nhật đầy đủ'}).catch(()=>{const e=$('#ver');e.style.color='#D93025';e.style.fontWeight='bold';e.textContent='⚠ Máy chủ đang chạy BẢN CŨ (chưa có /version): file server.js trên GitHub chưa được cập nhật hoặc Render chưa Deploy bản mới.'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 load();setInterval(()=>{if(T&&Date.now()-LA>IDLE){closeM();showLogin('Đã tự đăng xuất do không sử dụng quá 20 phút. Vui lòng đăng nhập lại.');return}if(T&&M.hidden)load()},5000);
 </script></body></html>
