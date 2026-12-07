@@ -468,140 +468,404 @@ self.addEventListener('fetch', event => {
   );
 });`
 };
-  cursor:pointer;
-  overflow:hidden;
-  box-shadow:var(--shadow-xs);
-  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
-}
-.card:hover{
-  transform:translateY(-2px);
-  box-shadow:var(--shadow-sm);
-  border-color:#94a3b8;
-}
-.card .h{
-  background:var(--hd);
-  color:#0f172a;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-weight:800;
-  font-size:13px;
-  padding:8px 10px;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:4px;
-}
-.nvb{
-  font-family:'Inter',sans-serif;
-  font-size:10.5px;
-  font-weight:700;
-  background:#fff;
-  color:var(--dk);
-  border:1px solid #cbd5e1;
-  border-radius:99px;
-  padding:2px 7px;
-  cursor:pointer;
-  white-space:nowrap;
-}
-.nvb:hover{background:#f0fdfa;border-color:var(--dk)}
 
-.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;flex:1;scrollbar-width:none}
-.sl::-webkit-scrollbar{display:none}
-.slide{min-width:100%;scroll-snap-align:start;display:flex;flex-direction:column}
-
-.card .s{
-  color:#fff;
-  text-align:center;
-  font-weight:700;
-  font-size:11px;
-  letter-spacing:.04em;
-  padding:4px 8px;
-  text-transform:uppercase;
-}
-.card .b{
-  padding:10px;
-  font-size:12.5px;
-  line-height:1.45;
-  flex:1;
-  white-space:pre-wrap;
-  word-break:break-word;
-  color:#1e293b;
+// ---------- Xử lý HTTP & API ----------
+function readBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', chunk => {
+      raw += chunk;
+      if (raw.length > 5 * 1024 * 1024) {
+        reject(new Error('Dữ liệu gửi lên quá lớn'));
+        req.destroy();
+      }
+    });
+    req.on('end', () => {
+      try { resolve(raw ? JSON.parse(raw) : {}); }
+      catch (e) { reject(new Error('Dữ liệu JSON không hợp lệ')); }
+    });
+    req.on('error', reject);
+  });
 }
 
-.TRONG{border-color:#bbf7d0}
-.TRONG .s{background:var(--g)}
-.TRONG .b{background:#f0fdf4;color:#166534}
-
-.DAT{border-color:#fde68a}
-.DAT .s{background:var(--o)}
-.DAT .b{background:#fffbeb;color:#78350f}
-
-.CO{border-color:#fecaca}
-.CO .s{background:var(--r)}
-.CO .b{background:#fef2f2;color:#7f1d1d}
-
-.ST .s{background:#7c3aed}
-.ST .b{background:#f5f3ff;color:#4c1d95}
-
-.OFF{border-color:#cbd5e1}
-.OFF .s{background:#64748b}
-.OFF .b{background:#f1f5f9;color:#475569}
-
-@keyframes bl{0%,100%{background:#dc2626;color:#fff}50%{background:#facc15;color:#7f1d1d}}
-@keyframes bo{0%,100%{box-shadow:0 0 0 2px #dc2626}50%{box-shadow:0 0 0 2px #facc15}}
-.late .s{animation:bl 1s infinite}
-.late{animation:bo 1s infinite}
-
-.side{
-  width:315px;
-  flex:none;
+function parseCookies(req) {
+  const out = {};
+  const hdr = req.headers.cookie || '';
+  for (const part of hdr.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx > 0) out[part.slice(0, idx).trim()] = decodeURIComponent(part.slice(idx + 1).trim());
+  }
+  return out;
 }
-.box{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  margin-bottom:14px;
-  overflow:hidden;
-  box-shadow:var(--shadow-xs);
-}
-.box h3{
-  margin:0;
-  padding:10px 14px;
-  background:linear-gradient(135deg,#f59e0b 0%,#ea580c 100%);
-  color:#fff;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:13px;
-  font-weight:700;
-  letter-spacing:.01em;
-}
-.box .i{
-  padding:11px 13px;
-  border-top:1px solid #f1f5f9;
-  font-size:12.5px;
-  line-height:1.5;
-  color:#334155;
-}
-.box .i:first-of-type{border-top:0}
-.box .i select{
-  width:100%;
-  margin:7px 0 6px;
-  padding:6px 9px;
-  font-size:12px;
-  background:#f8fafc;
-}
-.box .i .btn{padding:6px 11px;font-size:12px}
 
-#mng,#hist{overflow-x:auto}
-table{
-  border-collapse:separate;
-  border-spacing:0;
-  width:100%;
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:var(--radius);
-  overflow:hidden;
-  box-shadow:var(--shadow-xs);
+function getSession(req) {
+  const token = req.headers['x-token'] || parseCookies(req).tk || '';
+  if (!token || !SESS.has(token)) return null;
+  const sess = SESS.get(token);
+  if (Date.now() - sess.lastSeen > IDLE_MS) {
+    SESS.delete(token);
+    return null;
+  }
+  sess.lastSeen = Date.now();
+  return sess;
 }
-#mng table,#hist table{min-width:900px}
-th{
-  background:#f1f
+
+function sendJson(res, status, payload) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+  res.end(JSON.stringify(payload));
+}
+
+function serveStatic(res, urlPath) {
+  const cleanPath = urlPath === '/' ? '/index.html' : urlPath;
+  const pubFile = path.join(PUB, cleanPath);
+  if (pubFile.startsWith(PUB) && fs.existsSync(pubFile) && fs.statSync(pubFile).isFile()) {
+    const ext = path.extname(pubFile).toLowerCase();
+    const mime = {
+      '.html': 'text/html; charset=utf-8',
+      '.js': 'application/javascript; charset=utf-8',
+      '.css': 'text/css; charset=utf-8',
+      '.json': 'application/json; charset=utf-8',
+      '.png': 'image/png',
+      '.jpg': 'image/jpeg',
+      '.jpeg': 'image/jpeg',
+      '.svg': 'image/svg+xml',
+      '.ico': 'image/x-icon'
+    }[ext] || 'application/octet-stream';
+    res.writeHead(200, { 'Content-Type': mime });
+    fs.createReadStream(pubFile).pipe(res);
+    return true;
+  }
+  if (EMBED[cleanPath]) {
+    const mime = cleanPath.endsWith('.json')
+      ? 'application/json; charset=utf-8'
+      : cleanPath.endsWith('.js')
+        ? 'application/javascript; charset=utf-8'
+        : 'text/html; charset=utf-8';
+    res.writeHead(200, { 'Content-Type': mime });
+    res.end(EMBED[cleanPath]);
+    return true;
+  }
+  return false;
+}
+
+function handleAct(sess, body) {
+  const type = body.type;
+  if (type === 'settings') {
+    if (sess.role !== 'admin') throw new Error('Chỉ Admin mới được thay đổi cài đặt');
+    if (body.hold) db.settings.hold = Math.max(0.25, +body.hold || 1);
+    if (body.maxUsers) db.settings.maxUsers = Math.max(1, +body.maxUsers || 10);
+    if (body.lock) db.settings.lock = body.lock;
+    if ('maint' in body) db.settings.maint = !!body.maint;
+    if ('maintMsg' in body) db.settings.maintMsg = String(body.maintMsg || '');
+    if (body.theme) db.settings.theme = { ...(db.settings.theme || {}), ...body.theme };
+    if (body.rooms) db.settings.rooms = { ...(db.settings.rooms || {}), ...body.rooms };
+    if ('logo' in body) {
+      try {
+        if (!body.logo) {
+          const logoPath = path.join(PUB, 'logo.png');
+          if (fs.existsSync(logoPath)) fs.unlinkSync(logoPath);
+          db.settings.theme.logoV = Date.now();
+        } else if (typeof body.logo === 'string' && body.logo.startsWith('data:image/')) {
+          fs.mkdirSync(PUB, { recursive: true });
+          const base64 = body.logo.split(',')[1] || '';
+          fs.writeFileSync(path.join(PUB, 'logo.png'), Buffer.from(base64, 'base64'));
+          db.settings.theme.logoV = Date.now();
+        }
+      } catch (e) { console.error('Lỗi cập nhật logo:', e.message); }
+    }
+    save();
+    return { ok: true };
+  }
+
+  if (type === 'kickall') {
+    if (sess.role !== 'admin') throw new Error('Chỉ Admin mới có quyền này');
+    SESS.clear();
+    return { ok: true };
+  }
+
+  if (db.settings.lock === 'admin' && sess.role !== 'admin') {
+    throw new Error('Admin đang khóa thao tác của nhân viên');
+  }
+
+  const operatorName = sess.name;
+  const ownerName = (body.staff || '').trim() || operatorName;
+
+  if (type === 'add') {
+    const date = validD(body.date) ? body.date : today();
+    const guests = Math.max(0, +body.guests || 0);
+    const isWait = body.mode === 'wait';
+    const isNow = body.mode === 'now';
+    const isWalkin = body.mode === 'walkin';
+
+    if (!isWalkin && guests < 1) throw new Error('Vui lòng nhập số lượng khách');
+
+    let roomName = '';
+    if (!isWait) {
+      if (body.room && body.room !== 'auto') {
+        const rObj = rooms().find(r => r.name === body.room);
+        if (!rObj || rObj.off) throw new Error('Phòng không khả dụng hoặc đang sửa chữa');
+        if (rObj.lock && sess.role !== 'admin') throw new Error('Phòng này chỉ Admin mới được thao tác');
+        if (!isFree(date, rObj.name)) throw new Error(`${rObj.name} đã có khách trong ngày ${date}`);
+        roomName = rObj.name;
+      } else {
+        const found = findRoom(date, Math.max(1, guests));
+        if (!found) throw new Error('Không tìm thấy phòng trống phù hợp');
+        roomName = found.name;
+      }
+    }
+
+    const timed = isWait ? !!body.time : true;
+    const timeStr = validT(body.time) ? body.time : nowHM();
+    const status = isWait ? 'Hàng chờ' : (isNow || isWalkin) ? 'Đang hoạt động' : 'Đã đặt';
+
+    const item = {
+      id: db.seq++,
+      room: roomName,
+      date: isWalkin ? today() : date,
+      time: timeStr,
+      timed,
+      status,
+      name: (body.name || '').trim(),
+      walkin: isWalkin,
+      guests,
+      ownerName: isWalkin ? operatorName : ownerName,
+      operatorName,
+      phone: (body.phone || '').trim(),
+      note: (body.note || '').trim(),
+      cHM: nowHM(),
+      extra: 0,
+      wExtra: 0
+    };
+    db.bookings.push(item);
+    note(`${operatorName} đã tạo ${status.toLowerCase()} cho "${who(item)}"${roomName ? ' tại ' + roomName : ''} (NV đặt: ${item.ownerName}).`);
+    save();
+    return { ok: true, id: item.id, room: roomName };
+  }
+
+  if (type === 'stack') {
+    const host = db.bookings.find(b => b.id === +body.on);
+    if (!host) throw new Error('Không tìm thấy booking gốc để ghép');
+    const guests = Math.max(1, +body.guests || 0);
+    if (!guests) throw new Error('Vui lòng nhập số lượng khách ghép');
+    if (!validT(body.out)) throw new Error('Vui lòng nhập giờ check-out hợp lệ');
+    const lim = toMin(host.time) - 60;
+    if (toMin(body.out) > lim) throw new Error('Giờ check-out khách ghép phải trước khách đặt sau ít nhất 60 phút');
+
+    const timeStr = validT(body.time) ? body.time : nowHM();
+    const item = {
+      id: db.seq++,
+      stack: host.id,
+      room: host.room,
+      date: host.date,
+      time: timeStr,
+      out: body.out,
+      timed: true,
+      status: body.mode === 'now' ? 'Đang hoạt động' : 'Đã đặt',
+      name: (body.name || '').trim(),
+      walkin: false,
+      guests,
+      ownerName,
+      operatorName,
+      phone: (body.phone || '').trim(),
+      note: (body.note || '').trim(),
+      cHM: nowHM(),
+      extra: 0,
+      wExtra: 0
+    };
+    db.bookings.push(item);
+    note(`${operatorName} đã xếp ghép khách "${who(item)}" vào ${host.room} (check-out ${item.out}, NV đặt: ${item.ownerName}).`);
+    save();
+    return { ok: true, id: item.id, room: host.room };
+  }
+
+  if (type === 'assign') {
+    const b = db.bookings.find(x => x.id === +body.id);
+    if (!b) throw new Error('Không tìm thấy lượt đặt');
+    let roomName = '';
+    if (body.room && body.room !== 'auto') {
+      if (!isFree(b.date, body.room, b.id)) throw new Error(`${body.room} hiện không trống`);
+      roomName = body.room;
+    } else {
+      const found = findRoom(b.date, Math.max(1, b.guests), b.id);
+      if (!found) throw new Error('Hết phòng trống phù hợp');
+      roomName = found.name;
+    }
+    b.room = roomName;
+    b.status = 'Đã đặt';
+    b.operatorName = operatorName;
+    note(`${operatorName} đã xếp khách "${who(b)}" vào ${roomName} (NV đặt: ${b.ownerName}).`);
+    save();
+    return { ok: true, room: roomName };
+  }
+
+  if (type === 'status') {
+    const b = db.bookings.find(x => x.id === +body.id);
+    if (!b) throw new Error('Không tìm thấy lượt đặt');
+    const nextStatus = body.status;
+    if (!['Đã đặt', 'Đang hoạt động', 'Hoàn thành', 'Hủy'].includes(nextStatus)) {
+      throw new Error('Trạng thái không hợp lệ');
+    }
+    b.status = nextStatus;
+    b.operatorName = operatorName;
+    if (nextStatus === 'Hoàn thành') {
+      const seqNo = db.history.filter(h => !h.walkin).length + 1;
+      db.history.push({
+        n: seqNo,
+        room: b.room || '—',
+        date: b.date,
+        name: b.name,
+        staff: b.ownerName,
+        operator: operatorName,
+        guests: b.guests,
+        walkin: !!b.walkin
+      });
+    }
+    note(`${operatorName} cập nhật "${who(b)}" (${b.room || 'Hàng chờ'}) → ${nextStatus} (NV đặt: ${b.ownerName}).`);
+    save();
+    return { ok: true };
+  }
+
+  if (type === 'edit') {
+    const b = db.bookings.find(x => x.id === +body.id);
+    if (!b) throw new Error('Không tìm thấy lượt đặt');
+    if (body.room && body.room !== b.room && ACTIVE.includes(b.status)) {
+      if (!isFree(b.date, body.room, b.id)) throw new Error(`${body.room} đã có khách`);
+      b.room = body.room;
+    }
+    if (b.stack && body.out && validT(body.out)) b.out = body.out;
+    if ('name' in body) b.name = String(body.name || '').trim();
+    if ('staff' in body && String(body.staff || '').trim()) b.ownerName = String(body.staff).trim();
+    if ('guests' in body) b.guests = Math.max(0, +body.guests || 0);
+    if ('time' in body && validT(body.time)) { b.time = body.time; b.timed = true; }
+    if ('phone' in body) b.phone = String(body.phone || '').trim();
+    if ('note' in body) b.note = String(body.note || '').trim();
+    b.operatorName = operatorName;
+    note(`${operatorName} đã chỉnh sửa thông tin "${who(b)}" (NV đặt: ${b.ownerName}).`);
+    save();
+    return { ok: true };
+  }
+
+  if (type === 'extend') {
+    const b = db.bookings.find(x => x.id === +body.id);
+    if (!b) throw new Error('Không tìm thấy lượt đặt');
+    b.extra = (b.extra || 0) + 30;
+    b.operatorName = operatorName;
+    note(`${operatorName} gia hạn thêm 30 phút cho "${who(b)}" tại ${b.room}.`);
+    save();
+    return { ok: true };
+  }
+
+  if (type === 'wait_extend') {
+    const b = db.bookings.find(x => x.id === +body.id);
+    if (!b) throw new Error('Không tìm thấy khách chờ');
+    b.wExtra = (b.wExtra || 0) + 60;
+    b.cHM = nowHM();
+    b.operatorName = operatorName;
+    note(`${operatorName} gia hạn chờ thêm 1 giờ cho khách "${who(b)}".`);
+    save();
+    return { ok: true };
+  }
+
+  throw new Error('Thao tác không được hỗ trợ');
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const urlObj = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+    const pathname = urlObj.pathname;
+
+    if (pathname === '/version') {
+      return sendJson(res, 200, { server: APP_VERSION, page: APP_VERSION });
+    }
+
+    if (pathname === '/api/login' && req.method === 'POST') {
+      const body = await readBody(req);
+      const name = String(body.name || '').trim();
+      const password = String(body.password || '');
+      if (!name) return sendJson(res, 400, { error: 'Vui lòng nhập tên nhân viên' });
+
+      let role = null;
+      if (password === PASS.admin) role = 'admin';
+      else if (password === PASS.staff) role = 'staff';
+      else return sendJson(res, 401, { error: 'Mật khẩu không chính xác' });
+
+      if (db.settings.maint && role !== 'admin') {
+        return sendJson(res, 403, { error: db.settings.maintMsg || 'Hệ thống đang bảo trì' });
+      }
+
+      if (SESS.size >= (db.settings.maxUsers || 10)) {
+        return sendJson(res, 429, { error: 'Đã đạt giới hạn số người đăng nhập đồng thời' });
+      }
+
+      const token = crypto.randomBytes(24).toString('hex');
+      SESS.set(token, { token, name, role, lastSeen: Date.now() });
+      return sendJson(res, 200, { token, user: { name, role } });
+    }
+
+    if (pathname === '/api/logout' && req.method === 'POST') {
+      const token = req.headers['x-token'] || '';
+      if (token) SESS.delete(token);
+      return sendJson(res, 200, { ok: true });
+    }
+
+    if (pathname.startsWith('/api/')) {
+      const sess = getSession(req);
+      if (!sess) return sendJson(res, 401, { error: 'Phiên đăng nhập đã hết hạn, vui lòng đăng nhập lại' });
+
+      if (pathname === '/api/state' && req.method === 'GET') {
+        tick();
+        return sendJson(res, 200, {
+          today: today(),
+          now: nowHM(),
+          rooms: rooms(),
+          bookings: db.bookings,
+          history: db.history,
+          notes: db.notes,
+          settings: db.settings,
+          alerts: alerts(),
+          me: { name: sess.name, role: sess.role }
+        });
+      }
+
+      if (pathname === '/api/act' && req.method === 'POST') {
+        const body = await readBody(req);
+        const result = handleAct(sess, body);
+        return sendJson(res, 200, result);
+      }
+
+      if (pathname === '/api/export' && req.method === 'GET') {
+        const rows = [
+          ['STT', 'Phòng số', 'Ngày tháng năm', 'Tên khách', 'Nhân viên đặt', 'Nhân viên thao tác', 'Số lượng khách'],
+          ...db.history.map(h => [
+            h.walkin ? '—' : h.n,
+            String(h.room || '').replace('PHÒNG ', ''),
+            h.date,
+            h.walkin ? `${h.name || 'Khách đến thẳng'} (Đến thẳng - không tính KPI)` : (h.name || ''),
+            h.staff || '',
+            h.operator || h.staff || '',
+            h.guests || 0
+          ])
+        ];
+        const xlsxBuf = makeXlsx(rows);
+        res.writeHead(200, {
+          'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          'Content-Disposition': 'attachment; filename="lich-su-dat-phong.xlsx"'
+        });
+        return res.end(xlsxBuf);
+      }
+
+      return sendJson(res, 404, { error: 'API không tồn tại' });
+    }
+
+    if (serveStatic(res, pathname)) return;
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Không tìm thấy tài nguyên');
+  } catch (err) {
+    console.error('Lỗi máy chủ:', err);
+    sendJson(res, 500, { error: err.message || 'Lỗi máy chủ nội bộ' });
+  }
+});
+
+server.listen(PORT, () => {
+  console.log(`Máy chủ Quản lý Phòng & Bàn Về Nguồn v${APP_VERSION} đang chạy tại cổng ${PORT}`);
+});
