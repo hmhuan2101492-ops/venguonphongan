@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quán ăn gia đình Về Nguồn – Đặt phòng</title><link rel="manifest" href="/manifest.json"><meta name="app-version" content="16"><meta name="theme-color" content="#0f766e"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-512.png"><meta name="apple-mobile-web-app-title" content="Về Nguồn"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Quán ăn gia đình Về Nguồn – Đặt phòng</title><link rel="manifest" href="/manifest.json"><meta name="app-version" content="17"><meta name="theme-color" content="#0f766e"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-512.png"><meta name="apple-mobile-web-app-title" content="Về Nguồn"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -113,7 +113,7 @@ td{border-bottom:1px solid #f1f5f9;padding:10px 12px;text-align:center;font-size
 tr:last-child td{border-bottom:0}
 tbody tr{transition:filter .15s}tbody tr:hover{filter:brightness(.98)}
 td.l{text-align:left}td .btn{padding:5px 10px;font-size:12px;margin:2px;border-radius:8px}td select{padding:5px 26px 5px 8px;font-size:12px;border-radius:8px}
-.t-wait{background:#fefce8}.t-dat{background:#fffbeb;background:color-mix(in srgb,var(--o) 9%,#fff)}.t-co{background:#fef2f2;background:color-mix(in srgb,var(--r) 8%,#fff)}.t-ex{background:#f8fafc;color:#64748b}
+.t-wait{background:#fefce8}.t-dat{background:#fffbeb;background:color-mix(in srgb,var(--o) 9%,#fff)}.t-co{background:#fef2f2;background:color-mix(in srgb,var(--r) 8%,#fff)}.t-ex{background:#f8fafc;color:#64748b}.t-mv{background:#eff6ff;color:#1e3a8a}
 
 /* ===== Thông báo + cài đặt ===== */
 .al{background:var(--surface);border:1px solid #fed7aa;border-left:4px solid var(--o);border-radius:var(--radius);padding:13px 16px;margin-bottom:10px;box-shadow:var(--shadow-xs)}
@@ -172,7 +172,7 @@ td.l{text-align:left}td .btn{padding:5px 10px;font-size:12px;margin:2px;border-r
 
 /* ===== Phân quyền (giữ nguyên từ v11) ===== */
 body.r-staff #newb,body.r-staff #newm,body.r-staff .side .btn,body.r-staff .row2,body.r-staff #mng td:last-child .btn,body.r-staff [data-t=hist]{display:none!important}
-body.r-sup #exp,body.r-sup #noshow,body.r-sup #cx,body.r-sup .x-cx,body.r-sup #mng button[onclick^="doCx"]{display:none!important}
+body.r-sup #exp,body:not(.r-admin) #ncl{display:none!important}
 
 /* ===== Màn hình nhỏ ===== */
 @media(max-width:960px){
@@ -501,7 +501,7 @@ function gotNotes(){const mx=Math.max(0,...(S.notes||[]).map(n=>n.id));let ln=lo
  const nw=(S.notes||[]).filter(n=>n.id>ln);if(!nw.length)return;localStorage.ln=mx;beep();nw.forEach(n=>{const d=document.createElement('div');d.innerHTML=`<span>${esc(n.text)}</span><b>✕</b>`;d.querySelector('b').onclick=()=>d.remove();$('#notes').append(d);setTimeout(()=>d.remove(),5000)})}
 async function post(a){return(await api('/api/act',{method:'POST',body:JSON.stringify(a)})).json()}
 async function act(a){let r=await post(a);if(r.warn){if(!confirm(r.warn))return r;a.force=true;r=await post(a)}
- if(r.manager){if(confirm(r.manager+'\n\n📞 Bấm OK để GỬI THÔNG BÁO cho quản lý (Admin) duyệt.')){const q=await post({type:'request',req:a});if(q.error)alert(q.error);else{toast('📞 Đã gửi yêu cầu cho Admin');await load();closeM()}}return r}
+ if(r.manager){if(confirm(r.manager+'\n\n📞 Bấm OK để GỬI THÔNG BÁO cho Admin duyệt.')){const q=await post({type:'request',req:a});if(q.error)alert(q.error);else{toast('📞 Đã gửi yêu cầu cho Admin');await load();closeM()}}return r}
  if(r.error){alert(r.error);return r}if(a.type==='add'&&a.room==='auto'&&r.room)toast('✅ Đã xếp vào '+r.room);await load();
  if(r.suggest&&confirm(`${r.suggest.room} vừa trống.\nXếp khách chờ "${r.suggest.name}" (${r.suggest.guests} khách, ${r.suggest.time}) vào ${r.suggest.room}?`))await act({type:'assign',id:r.suggest.id,room:r.suggest.room});return r}
 const isAdmin=()=>S.me.role==='admin';
@@ -524,8 +524,8 @@ function render(){const busy=document.activeElement&&['SELECT','INPUT'].includes
    ${fr.length?`<select id="as${b.id}"><option value="auto">🎲 Ngẫu nhiên (nhỏ trước)</option>${fr.map(r=>`<option value="${r.name}">${r.name}${lvl(r,b.guests)==='ok'?'':' ⚠'}</option>`).join('')}</select> <button class="btn g" onclick="assign(${b.id})">Xếp</button>`:'<i>Hết phòng trống</i>'}
    <button class="btn r" onclick="cancelW(${b.id})">Hủy</button></div>`}).join('')||'<div class="i">Không có khách chờ</div>'));
   const X=S.bookings.filter(b=>b.status==='Quá hạn'&&b.date===day);$('#exb').hidden=!X.length;$('#ex').innerHTML=X.map(b=>`<div class="i">${esc(nmc(b))} · ${b.room} · ${b.time} · NV đặt ${esc(b.ownerName)} · NV thao tác ${esc(b.opBy||b.ownerName)}</div>`).join('')}
- if(!busy){setH($('#hb'),[...S.history].reverse().map(h=>`<tr class="${h.walkin?'t-ex':''}"><td>${h.walkin?'—':h.n}</td><td>${h.room.replace('PHÒNG ','')}</td><td>${fmt(h.date)}</td><td class="l">${esc(h.name||'')}${h.walkin?' <i>🚶 đến thẳng – không tính KPI</i>':''}</td><td>${esc(h.staff)}</td><td>${esc(h.op||'—')}</td><td>${h.guests||'—'}</td></tr>`).join('')||'<tr><td colspan="7">Chưa có lượt nào hoàn thành</td></tr>');
-  const K=S.history.filter(h=>!h.walkin),by={};K.forEach(h=>by[h.staff]=(by[h.staff]||0)+1);$('#hs').innerHTML=`<span class="chip">Tổng (tính KPI): ${K.length} lượt</span> <span class="chip">Đến thẳng: ${S.history.length-K.length}</span> `+Object.entries(by).map(([k,v])=>`<span class="chip">${esc(k)}: ${v}</span>`).join(' ');}}
+ if(!busy){setH($('#hb'),[...S.history].reverse().map(h=>h.type==='move'?`<tr class="t-mv"><td>🔄</td><td>${h.room.replace('PHÒNG ','')} → ${h.to.replace('PHÒNG ','')}</td><td>${fmt(h.date)}</td><td class="l">${esc(h.name||'')} <i>🔄 chuyển phòng${h.doneHM?' lúc '+h.doneHM:''} – không tính KPI, không xuất Excel</i></td><td>${esc(h.staff)}</td><td>${esc(h.op||'—')}</td><td>${h.guests||'—'}</td></tr>`:`<tr class="${h.walkin?'t-ex':''}"><td>${h.walkin?'—':h.n}</td><td>${h.room.replace('PHÒNG ','')}${h.movedTo?` <small>(khách chuyển sang ${h.movedTo.replace('PHÒNG ','')})</small>`:''}</td><td>${fmt(h.date)}</td><td class="l">${esc(h.name||'')}${h.walkin?' <i>🚶 đến thẳng – không tính KPI</i>':''}</td><td>${esc(h.staff)}</td><td>${esc(h.op||'—')}</td><td>${h.guests||'—'}</td></tr>`).join('')||'<tr><td colspan="7">Chưa có lượt nào hoàn thành</td></tr>');
+  const K=S.history.filter(h=>!h.walkin&&h.type!=='move'),by={};K.forEach(h=>by[h.staff]=(by[h.staff]||0)+1);$('#hs').innerHTML=`<span class="chip">Tổng (tính KPI): ${K.length} lượt</span> <span class="chip">Đến thẳng: ${S.history.filter(h=>h.walkin&&h.type!=='move').length}</span> <span class="chip">Chuyển phòng: ${S.history.filter(h=>h.type==='move').length}</span> `+Object.entries(by).map(([k,v])=>`<span class="chip">${esc(k)}: ${v}</span>`).join(' ');}}
 window.assign=(id,p)=>act({type:'assign',id,room:$('#'+(p||'as')+id).value});
 window.cancelW=id=>confirm('Hủy khách chờ này?')&&act({type:'status',id,status:'Hủy'});
 // ---- cửa sổ
@@ -552,13 +552,21 @@ window.doIn=id=>act({type:'status',id,status:'Đang hoạt động'});
 window.doDone=id=>confirm('Xác nhận khách đã ra về? Phòng sẽ về TRỐNG và tính 1 lượt vào Lịch sử.')&&act({type:'status',id,status:'Hoàn thành'});
 window.doCx=id=>confirm('Hủy lượt đặt này? (không tính vào lịch sử)')&&act({type:'status',id,status:'Hủy'});
 window.doEdit=id=>openBooking(S.bookings.find(b=>b.id===id));
+window.doMove=id=>openMove(S.bookings.find(b=>b.id===id));
+window.openMove=b=>{if(!b||b.status!=='Đang hoạt động')return;
+ const cand=order(S.rooms).filter(r=>r.name!==b.room&&freeOn(b.date,r.name,b.id)&&lvl(r,b.guests||0)!=='over'),okR=cand.filter(r=>lvl(r,b.guests||0)==='ok'),rest=cand.filter(r=>lvl(r,b.guests||0)!=='ok');
+ const opt=r=>`<option value="${r.name}">${r.name} (${r.min}–${r.max} khách)${lvl(r,b.guests||0)==='ok'?'':' ⚠ số khách không đảm bảo'}</option>`;
+ MB.innerHTML=`<h2>🔄 Chuyển phòng – ${esc(b.room)}</h2><div class="hint">Khách <b>${esc(nmc(b))}</b> · ${b.guests||'?'} khách · đang ở <b>${esc(b.room)}</b> · NV đặt: <b>${esc(b.ownerName)}</b>.<br>Chỉ hiện phòng đang TRỐNG. Phòng phù hợp số khách được xếp lên trước.<br>Lịch sử &amp; KPI vẫn tính cho <b>${esc(b.origRoom||b.room)}</b> và NV đặt; dòng chuyển phòng chỉ để theo dõi, không xuất Excel.</div>
+ <label>Chuyển đến phòng</label>${cand.length?`<select id="mv_r">${okR.map(opt).join('')}${rest.map(opt).join('')}</select>`:'<div class="late-box">Hiện không có phòng trống để chuyển.</div>'}
+ <div class="row">${cand.length?'<button class="btn o" id="mv_go">🔄 Chuyển phòng</button>':''}<button class="btn w" onclick="closeM()">Đóng</button></div>`;
+ if($('#mv_go'))$('#mv_go').onclick=()=>go({type:'move',id:b.id,room:$('#mv_r').value});M.hidden=false};
 function openBooking(b){const wait=b.status==='Hàng chờ',li=lateInfo(b),fr=order(S.rooms).filter(x=>freeOn(b.date,x.name,b.id)),st=wait?'Hàng chờ':b.status==='Đang hoạt động'?'Có khách':'Đã đặt';
  MB.innerHTML=`<h2>${wait?'Khách chờ':b.room+(b.stack?' (ghép)':'')} · ${st} · ${fmt(b.date)}</h2>${li!==null?`<div class="late-box">⏰ <b>Đã đến giờ hẹn (${b.time}).</b> Khách đã đến chưa?<br>Còn <b>${li} phút</b> – quá hạn sẽ tự hủy phòng.<div class="row"><button class="btn g" id="arr">✅ Khách đã đến</button><button class="btn o" id="ext">⏱ Chờ thêm +30p</button><button class="btn r" id="noshow">❌ Khách không đến (hủy)</button></div></div>`:''}${fields(b)}
   ${b.stack?`<label>Giờ check-out *</label><input id="m_ou" type="time" value="${b.out||''}"><div class="hint">Phải check-out trước khách đặt phòng 1 giờ.</div>`:''}
-  ${wait||b.stack?'':`<label>Đổi sang phòng khác</label><select id="m_r"><option>${b.room}</option>${fr.map(x=>`<option>${x.name}</option>`).join('')}</select>`}
-  <div class="row"><button class="btn" id="sv">💾 Lưu</button>${!wait&&!b.stack&&b.status==='Đã đặt'&&b.date>=S.today&&mn(b.time)>=60?'<button class="btn o" id="stk">➕ Xếp chồng/Ghép</button>':''}${wait?'':b.status==='Đã đặt'?'<button class="btn r" id="in">Có khách</button>':'<button class="btn g" id="dn2">🏁 Hoàn thành</button>'}<button class="btn w" id="cx">✖ Hủy</button><button class="btn w" onclick="closeM()">Đóng</button></div>`;
+  ${wait||b.stack||b.status==='Đang hoạt động'?'':`<label>Đổi sang phòng khác</label><select id="m_r"><option>${b.room}</option>${fr.map(x=>`<option>${x.name}</option>`).join('')}</select>`}
+  <div class="row"><button class="btn" id="sv">💾 Lưu</button>${!wait&&!b.stack&&b.status==='Đã đặt'&&b.date>=S.today&&mn(b.time)>=60?'<button class="btn o" id="stk">➕ Xếp chồng/Ghép</button>':''}${wait?'':b.status==='Đã đặt'?'<button class="btn r" id="in">Có khách</button>':'<button class="btn g" id="dn2">🏁 Hoàn thành</button>'}${!wait&&b.status==='Đang hoạt động'&&S.me.role!=='staff'?'<button class="btn o" id="mv">🔄 Chuyển phòng</button>':''}<button class="btn w" id="cx">✖ Hủy</button><button class="btn w" onclick="closeM()">Đóng</button></div>`;
  $('#sv').onclick=()=>go({type:'edit',id:b.id,room:$('#m_r')?$('#m_r').value:'',out:$('#m_ou')?$('#m_ou').value:'',...val()});
- if($('#stk'))$('#stk').onclick=()=>openStack(b);if($('#ext'))$('#ext').onclick=()=>go({type:'extend',id:b.id});
+ if($('#stk'))$('#stk').onclick=()=>openStack(b);if($('#mv'))$('#mv').onclick=()=>openMove(b);if($('#ext'))$('#ext').onclick=()=>go({type:'extend',id:b.id});
  [$('#in'),$('#arr')].forEach(x=>x&&(x.onclick=()=>go({type:'status',id:b.id,status:'Đang hoạt động'})));
  if($('#dn2'))$('#dn2').onclick=()=>doDone(b.id)&&closeM();
  [$('#cx'),$('#noshow')].forEach(x=>x&&(x.onclick=()=>doCx(b.id)&&closeM()));M.hidden=false}
@@ -571,7 +579,7 @@ function renderManage(force){if(!S)return;const g=document.activeElement;if(!for
  setH($('#mt'),L.map(b=>{const li=lateInfo(b),fr=order(S.rooms).filter(r=>freeOn(b.date,r.name,b.id));let act='';
   if(b.status==='Hàng chờ')act=(fr.length?`<select id="ms${b.id}"><option value="auto">Ngẫu nhiên</option>${fr.map(r=>`<option value="${r.name}">${r.name}${lvl(r,b.guests)==='ok'?'':' ⚠'}</option>`).join('')}</select> <button class="btn g" onclick="assign(${b.id},'ms')">Xếp</button>`:'<i>Hết phòng</i>')+` <button class="btn w" onclick="doEdit(${b.id})">Sửa</button><button class="btn r" onclick="doCx(${b.id})">Hủy</button>`;
   else if(b.status==='Đã đặt')act=`<button class="btn r" onclick="doIn(${b.id})">Có khách</button><button class="btn w" onclick="doEdit(${b.id})">Sửa</button><button class="btn w" onclick="doCx(${b.id})">Hủy</button>`;
-  else if(b.status==='Đang hoạt động')act=`<button class="btn g" onclick="doDone(${b.id})">Hoàn thành</button><button class="btn w" onclick="doEdit(${b.id})">Sửa</button><button class="btn w" onclick="doCx(${b.id})">Hủy</button>`;
+  else if(b.status==='Đang hoạt động')act=`<button class="btn g" onclick="doDone(${b.id})">Hoàn thành</button><button class="btn o" onclick="doMove(${b.id})">Chuyển phòng</button><button class="btn w" onclick="doEdit(${b.id})">Sửa</button><button class="btn w" onclick="doCx(${b.id})">Hủy</button>`;
   return`<tr class="${TC[b.status]}"><td>${fmt(b.date)}</td><td>${b.time}${b.stack?' → '+b.out:''}</td><td class="l"><b>${esc(nmc(b))}</b>${b.phone?'<br>'+esc(b.phone):''}</td><td>${b.guests||'—'}</td><td>${b.room||'—'}${b.stack?'<br><small>ghép</small>':''}</td><td>${esc(b.ownerName)}</td><td>${esc(b.opBy||b.ownerName)}</td><td class="l">${esc(b.note)}</td><td><b>${li!==null?'⏰ ĐẾN GIỜ (còn '+li+' ph)':b.status==='Quá hạn'?'Hủy – khách không đến':b.status}</b></td><td class="l">${act}</td></tr>`}).join('')||'<tr><td colspan="10">Không có lượt nào</td></tr>')}
 $('#newm').onclick=()=>openBook('');$('#mday').onchange=()=>renderManage(true);$('#mall').onchange=()=>renderManage(true);
 // ---- xếp chồng/ghép
@@ -596,7 +604,7 @@ window.openWalk=()=>{MB.innerHTML=`<h2>🚶 Khách đến thẳng</h2><div class
  const fill=()=>{const g=+$('#w_g').value||0,fr=order(S.rooms).filter(r=>g&&freeOn(S.today,r.name)&&lvl(r,g)==='ok'),cur=$('#w_r').value;$('#w_r').innerHTML='<option value="auto">🎲 Ngẫu nhiên – phòng nhỏ trước</option>'+fr.map(r=>`<option value="${r.name}">${r.name} (${r.min}–${r.max} khách)</option>`).join('');if([...$('#w_r').options].some(o=>o.value===cur))$('#w_r').value=cur;$('#w_h').textContent=!g?'Nhập số khách để xem phòng phù hợp':fr.length?`Ngẫu nhiên sẽ chọn: ${fr[0].name}`:'Không còn phòng trống phù hợp – hãy gọi quản lý hoặc cho vào hàng chờ'};
  $('#w_g').oninput=fill;fill();
  $('#w_go').onclick=()=>{if(!(+$('#w_g').value>=1))return alert('Khách đến thẳng phải nhập số lượng khách.');go({type:'add',mode:'walkin',room:$('#w_r').value,guests:$('#w_g').value,note:$('#w_o').value})};M.hidden=false};
-const RL={admin:'Admin',sup:'Supervisor',staff:'Nhân viên'};
+const RL={admin:'Admin',sup:'Quản lý',staff:'Nhân viên'};
 function setContact(p,z){const a=$('#ctp'),b=$('#ctz');a.hidden=!p;if(p)a.href='tel:'+p.replace(/\s/g,'');b.hidden=!z;if(z)b.href=z}
 async function pub(d){try{const r=await(await fetch('/api/pub'+(d?'?date='+d:''))).json();applyTheme(r.theme);setContact(r.phone||'',r.zalo||'');return r}catch(e){return null}}
 let VD=null,VT=0;const sh=(d,n)=>{const x=new Date(d+'T00:00:00');x.setDate(x.getDate()+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
@@ -620,7 +628,7 @@ function renderCfg(){if(!S||!isAdmin())return;const s=S.settings,t=s.theme||{};w
  $('#cfgx').innerHTML=`<div class="box"><h3>🔑 Mật khẩu đăng nhập</h3><div class="i form">
 <div class="fr"><span>Admin</span><span style="flex:1;font-weight:500;color:#64748b">Đặt trong biến <b>ADMIN_PASSWORD</b> trên Render (không đổi tại đây)</span></div>
 <div class="fr"><span>Nhân viên <small style="font-weight:500;color:#64748b">${S.staffSet?'· đã cấp':'· CHƯA cấp – nhân viên chưa đăng nhập được'}</small></span><input id="c_st" autocomplete="off" placeholder="${S.staffSet?'Nhập mật khẩu mới để đổi':'Nhập mật khẩu để cấp'}"><button class="btn w" id="c_st_r" type="button">🎲 Tạo ngẫu nhiên</button>${S.staffSet?'<button class="btn w" id="c_st_x" type="button">Tắt</button>':''}</div>
-<div class="fr"><span>Supervisor <small style="font-weight:500;color:#64748b">${S.supSet?'· đã cấp':'· CHƯA cấp'}</small></span><input id="c_sp" autocomplete="off" placeholder="${S.supSet?'Nhập mật khẩu mới để đổi':'Nhập mật khẩu để cấp'}"><button class="btn w" id="c_sp_r" type="button">🎲 Tạo ngẫu nhiên</button>${S.supSet?'<button class="btn w" id="c_sp_x" type="button">Tắt</button>':''}</div>
+<div class="fr"><span>Quản lý <small style="font-weight:500;color:#64748b">${S.supSet?'· đã cấp':'· CHƯA cấp'}</small></span><input id="c_sp" autocomplete="off" placeholder="${S.supSet?'Nhập mật khẩu mới để đổi':'Nhập mật khẩu để cấp'}"><button class="btn w" id="c_sp_r" type="button">🎲 Tạo ngẫu nhiên</button>${S.supSet?'<button class="btn w" id="c_sp_x" type="button">Tắt</button>':''}</div>
 <div class="fr"><span style="flex:1 1 100%;font-weight:500;color:#64748b;font-size:12px">Mật khẩu tối thiểu 4 ký tự, được lưu dạng mã hóa (không xem lại được) – hãy ghi lại trước khi bấm Lưu. Đổi mật khẩu sẽ tự đăng xuất những người đang dùng mật khẩu cũ.</span></div>
 <div class="fr"><span id="c_pwh" style="flex:1;font-weight:600;color:#64748b;font-size:13px">Chưa có thay đổi</span><button class="btn" id="c_pws" type="button" disabled>💾 Lưu mật khẩu</button></div>
 </div></div>
@@ -646,7 +654,7 @@ function renderCfg(){if(!S||!isAdmin())return;const s=S.settings,t=s.theme||{};w
  $('#c_vw').checked=s.viewOpen!==false;$('#c_vd').checked=s.viewDetail!==false;
  const rnd=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let p='';const u=new Uint32Array(6);crypto.getRandomValues(u);u.forEach(n=>p+=A[n%A.length]);return p};
  $('#c_st_r').onclick=()=>{$('#c_st').value=rnd();$('#c_st').select()};$('#c_sp_r').onclick=()=>{$('#c_sp').value=rnd();$('#c_sp').select()};
- [['c_st_x','staffClear','Nhân viên'],['c_sp_x','supClear','Supervisor']].forEach(([id,f,w])=>{const e=$('#'+id);if(e)e.onclick=async()=>{if(!confirm('Tắt tài khoản '+w+'? Những người đang đăng nhập sẽ bị đăng xuất và không đăng nhập lại được cho đến khi bạn cấp mật khẩu mới.'))return;const r=await act({type:'settings',[f]:1});if(r&&r.ok){toast('Đã tắt tài khoản '+w);renderCfg()}}});
+ [['c_st_x','staffClear','Nhân viên'],['c_sp_x','supClear','Quản lý']].forEach(([id,f,w])=>{const e=$('#'+id);if(e)e.onclick=async()=>{if(!confirm('Tắt tài khoản '+w+'? Những người đang đăng nhập sẽ bị đăng xuất và không đăng nhập lại được cho đến khi bạn cấp mật khẩu mới.'))return;const r=await act({type:'settings',[f]:1});if(r&&r.ok){toast('Đã tắt tài khoản '+w);renderCfg()}}});
  const pwVal=()=>[$('#c_st').value.trim(),$('#c_sp').value.trim()];
  const pwDirty=()=>{const d=pwVal().some(Boolean);$('#c_pws').disabled=!d;const h=$('#c_pwh');h.textContent=d?'● Có thay đổi chưa lưu – bấm Lưu mật khẩu':'Chưa có thay đổi';h.style.color=d?'#b45309':'#64748b'};
  ['c_st','c_sp'].forEach(id=>{const e=$('#'+id);e.addEventListener('input',pwDirty);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('#c_pws').click()}})});
@@ -654,7 +662,7 @@ function renderCfg(){if(!S||!isAdmin())return;const s=S.settings,t=s.theme||{};w
  $('#c_pws').onclick=async()=>{const [st,sp]=pwVal();if(!st&&!sp){toast('Chưa nhập mật khẩu mới');return}
   if(((st&&S.staffSet)||(sp&&S.supSet))&&!confirm('Đổi mật khẩu sẽ đăng xuất những người đang dùng mật khẩu cũ. Tiếp tục?'))return;
   const b=$('#c_pws');b.disabled=true;const r=await act({type:'settings',staffPw:st,supPw:sp});
-  if(r&&r.ok){toast('Đã lưu mật khẩu – nhớ gửi mật khẩu mới cho '+(st&&sp?'nhân viên và Supervisor':st?'nhân viên':'Supervisor'));renderCfg()}else pwDirty()};
+  if(r&&r.ok){toast('Đã lưu mật khẩu – nhớ gửi mật khẩu mới cho '+(st&&sp?'nhân viên và quản lý':st?'nhân viên':'quản lý'));renderCfg()}else pwDirty()};
  $('#c_s0').onclick=async()=>{const r=await act({type:'settings',phone:$('#c_ph').value,zalo:$('#c_zl').value,viewOpen:$('#c_vw').checked,viewDetail:$('#c_vd').checked});if(r&&r.ok)toast(pwVal().some(Boolean)?'Đã lưu liên hệ. Mật khẩu CHƯA lưu – bấm "Lưu mật khẩu" ở khung phía trên':'Đã lưu')};
  $('#c_lock').value=s.lock||'all';$('#c_mt').checked=!!s.maint;$('#c_mm').value=s.maintMsg||'';
  $('#c_s1').onclick=async()=>{const r=await act({type:'settings',lock:$('#c_lock').value,maint:$('#c_mt').checked,maintMsg:$('#c_mm').value});if(r&&r.ok)toast('Đã lưu')};
@@ -673,7 +681,7 @@ $('#exp').onclick=async()=>{const r=await api('/api/export');const u=URL.createO
 $('#saveS').onclick=async()=>{const r=await act({type:'settings',hold:$('#hold').value,maxUsers:$('#maxu').value});if(r.ok)toast('Đã lưu cài đặt')};
 $('#clean').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;const deep=v==='deep';
  if(confirm(deep?'DỌN DẸP SÂU: xóa TOÀN BỘ lượt đặt phòng, khách chờ và lịch sử. Không thể hoàn tác!':'Xóa lịch sử đã chọn? Không thể hoàn tác.')&&(!deep||prompt('Gõ XOA để xác nhận dọn dẹp sâu:')==='XOA'))act({type:'cleanup',scope:v})};
-fetch('/version',{cache:'no-store'}).then(r=>r.json()).then(v=>{const e=$('#ver');if(v.server!==16||v.page!==16){e.style.color='#D93025';e.style.fontWeight='bold';e.textContent=`⚠ Phiên bản không khớp: trang 16 · máy chủ ${v.server} · file giao diện ${v.page}. Hãy kiểm tra lại các file trên GitHub rồi Deploy lại trên Render.`}else e.textContent='Phiên bản 16 · đã cập nhật đầy đủ'}).catch(()=>{const e=$('#ver');e.style.color='#D93025';e.style.fontWeight='bold';e.textContent='⚠ Máy chủ đang chạy BẢN CŨ (chưa có /version): file server.js trên GitHub chưa được cập nhật hoặc Render chưa Deploy bản mới.'});
+fetch('/version',{cache:'no-store'}).then(r=>r.json()).then(v=>{const e=$('#ver');if(v.server!==17||v.page!==17){e.style.color='#D93025';e.style.fontWeight='bold';e.textContent=`⚠ Phiên bản không khớp: trang 17 · máy chủ ${v.server} · file giao diện ${v.page}. Hãy kiểm tra lại các file trên GitHub rồi Deploy lại trên Render.`}else e.textContent='Phiên bản 17 · đã cập nhật đầy đủ'}).catch(()=>{const e=$('#ver');e.style.color='#D93025';e.style.fontWeight='bold';e.textContent='⚠ Máy chủ đang chạy BẢN CŨ (chưa có /version): file server.js trên GitHub chưa được cập nhật hoặc Render chưa Deploy bản mới.'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
 /* ---- Hướng dẫn sử dụng ---- */
 (()=>{const o=document.getElementById('hdsd'),pg=[...o.querySelectorAll('.g-page')],tb=[...o.querySelectorAll('.g-tabs button')],sc=o.querySelector('.g-sc');
