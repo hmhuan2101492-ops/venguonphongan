@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Quán ăn gia đình Về Nguồn – Đặt phòng</title><link rel="manifest" href="/manifest.json"><meta name="app-version" content="13"><meta name="theme-color" content="#0f766e"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-512.png"><meta name="apple-mobile-web-app-title" content="Về Nguồn"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>Quán ăn gia đình Về Nguồn – Đặt phòng</title><link rel="manifest" href="/manifest.json"><meta name="app-version" content="15"><meta name="theme-color" content="#0f766e"><link rel="icon" href="/icon-192.png"><link rel="apple-touch-icon" href="/icon-512.png"><meta name="apple-mobile-web-app-title" content="Về Nguồn"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -202,7 +202,7 @@ body.r-sup #exp,body.r-sup #noshow,body.r-sup #cx,body.r-sup .x-cx,body.r-sup #m
 .btn.inst{background:var(--dk,#0f766e);color:#fff;border-color:transparent;white-space:nowrap}
 .btn.inst[hidden]{display:none}
 #login .btn.inst{width:100%;margin-top:10px;background:transparent;color:var(--dk,#0f766e);border:1.5px solid var(--dk,#0f766e)}
-@media(max-width:600px){.brand{flex-wrap:wrap;padding:10px 14px;gap:8px 10px}.brand-text{flex:1 1 0;min-width:0}.brand .sp{flex:0 0 100%;height:0;margin:-4px 0 0}.brand .btn.inst .it{display:none}.brand .btn.inst{margin-left:auto;padding:8px 12px}}
+@media(max-width:600px){.brand{flex-wrap:wrap;padding:10px 14px;gap:8px 10px}.brand-text{flex:1 1 0;min-width:0}.brand .sp{flex:0 0 100%;height:0;margin:-4px 0 0}.brand .btn.inst .it,.brand .btn.help .it{display:none}.brand .btn.help{margin-left:auto;padding:8px 12px}.brand .btn.inst{padding:8px 12px}}
 #idlg{position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center;padding:0}
 #idlg[hidden]{display:none}
 #idlg .ibox{background:var(--surface,#fff);color:var(--text,#0f172a);width:100%;max-width:440px;border-radius:22px 22px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:pop .3s ease}
@@ -217,12 +217,168 @@ body.r-sup #exp,body.r-sup #noshow,body.r-sup #cx,body.r-sup .x-cx,body.r-sup #m
 #idlg .tabs{display:flex;gap:6px;margin-bottom:12px}
 #idlg .tabs button{font:600 13px var(--fb,system-ui);flex:1;padding:8px;border-radius:10px;border:1px solid var(--border,#e2e8f0);background:transparent;color:inherit;font-weight:600}
 #idlg .tabs button.on{background:var(--dk,#0f766e);color:#fff;border-color:transparent}
+#hdsd *{box-sizing:border-box;margin:0;padding:0}
+#hdsd .g-page{width:720px;background:#f4f8f8;padding:0 0 28px;position:relative;overflow:hidden}
+#hdsd .g-hd{background:linear-gradient(135deg,#0f766e,#0b5f58);color:#fff;padding:26px 30px 22px;display:flex;gap:18px;align-items:center}
+#hdsd .g-hd img{width:78px;height:78px;border-radius:50%;border:3px solid #fef3c7;background:#fff;flex:none}
+#hdsd .g-hd small{display:block;font-size:14px;font-weight:600;opacity:.85;letter-spacing:.04em}
+#hdsd .g-hd h1{font-size:25px;line-height:1.22;font-weight:800;margin-top:3px}
+#hdsd .g-step{display:inline-block;background:#f59e0b;color:#3b2300;font-weight:800;font-size:14px;padding:4px 12px;border-radius:99px;margin-bottom:7px}
+#hdsd .g-wrap{padding:22px 26px 0}
+#hdsd .g-card{background:#fff;border:1px solid #d9e4e4;border-radius:20px;padding:20px 22px;margin-bottom:16px;box-shadow:0 2px 8px rgba(15,23,42,.05)}
+#hdsd .g-card h2{font-size:21px;font-weight:800;color:#0f766e;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+#hdsd .g-num{flex:none;width:34px;height:34px;border-radius:50%;background:#0f766e;color:#fff;display:grid;place-items:center;font-size:18px;font-weight:800}
+#hdsd p,#hdsd li{font-size:18px;line-height:1.5}
+#hdsd p{margin-bottom:8px}
+#hdsd ol,#hdsd ul{padding-left:0;list-style:none}
+#hdsd .g-st li{display:flex;gap:12px;align-items:flex-start;margin:9px 0}
+#hdsd .g-st li i{flex:none;width:28px;height:28px;border-radius:50%;background:#ccfbf1;color:#0f766e;font-style:normal;font-weight:800;font-size:15px;display:grid;place-items:center;margin-top:2px}
+#hdsd b{font-weight:800}
+#hdsd .g-btn{display:inline-block;padding:5px 13px;border-radius:10px;font-weight:800;font-size:16px;color:#fff;background:#0f766e;white-space:nowrap}
+#hdsd .g-btn.g-o{background:#f59e0b;color:#3b2300}
+#hdsd .g-btn.g-r{background:#ef4444}
+#hdsd .g-btn.g-g{background:#10b981}
+#hdsd .g-btn.g-w{background:#fff;color:#334155;border:1.5px solid #cbd5e1}
+#hdsd .g-note{background:#fef3c7;border-left:6px solid #f59e0b;border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.5;color:#5b3a00;margin-top:10px}
+#hdsd .g-tip{background:#e6fffa;border-left:6px solid #0f766e;border-radius:12px;padding:12px 16px;font-size:17px;line-height:1.5;color:#064e3b;margin-top:10px}
+#hdsd .g-two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#hdsd .g-box{border:1.5px solid #d9e4e4;border-radius:14px;padding:14px 16px;background:#fbfdfd}
+#hdsd .g-box h3{font-size:18px;font-weight:800;margin-bottom:6px}
+#hdsd .g-box li{font-size:16.5px;margin:6px 0}
+#hdsd .g-url{background:#0f172a;color:#5eead4;font-weight:800;font-size:21px;border-radius:12px;padding:11px 16px;text-align:center;margin:8px 0 10px;letter-spacing:.01em}
+#hdsd .g-rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0}
+#hdsd .g-room{border-radius:12px;overflow:hidden;border:1.5px solid;font-size:15px}
+#hdsd .g-room div:first-child{padding:6px 10px;font-weight:800;background:#f1f5f9;color:#0f172a;border-bottom:1px solid #e2e8f0}
+#hdsd .g-room .g-s{text-align:center;font-weight:800;font-size:15px;padding:5px;color:#fff;letter-spacing:.03em}
+#hdsd .g-room .g-t{padding:8px 10px;font-size:15px;line-height:1.35;min-height:62px}
+#hdsd .g-room.g-gr{border-color:#a7f3d0}
+#hdsd .g-room.g-gr .g-s{background:#10b981}
+#hdsd .g-room.g-gr .g-t{background:#e8faf3;color:#065f46}
+#hdsd .g-room.g-or{border-color:#fcd34d}
+#hdsd .g-room.g-or .g-s{background:#f59e0b;color:#3b2300}
+#hdsd .g-room.g-or .g-t{background:#fff7e0;color:#78350f}
+#hdsd .g-room.g-rd{border-color:#fca5a5}
+#hdsd .g-room.g-rd .g-s{background:#ef4444}
+#hdsd .g-room.g-rd .g-t{background:#fff0f0;color:#7f1d1d}
+#hdsd .g-tbl{width:100%;border-collapse:separate;border-spacing:0 9px}
+#hdsd .g-tbl td{vertical-align:middle;font-size:17.5px;line-height:1.4;padding:11px 14px;background:#fbfdfd;border-top:1.5px solid #d9e4e4;border-bottom:1.5px solid #d9e4e4}
+#hdsd .g-tbl td:first-child{border-left:1.5px solid #d9e4e4;border-radius:14px 0 0 14px;width:55%}
+#hdsd .g-tbl td:last-child{border-right:1.5px solid #d9e4e4;border-radius:0 14px 14px 0;text-align:center;width:45%}
+#hdsd .g-ft{text-align:center;color:#64748b;font-size:15px;margin-top:6px;font-weight:600}
+#hdsd .g-pill{display:inline-block;padding:3px 12px;border-radius:99px;color:#fff;font-weight:800;font-size:16px}
+#hdsd .g-flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:17px;margin:6px 0}
+#hdsd .g-flow .g-arr{color:#0f766e;font-weight:800}
+#hdsd .g-chip{background:#ecfeff;border:1.5px solid #99f6e4;color:#0f766e;font-weight:800;border-radius:10px;padding:4px 12px;font-size:16px}
+#hdsd .g-form{background:#f8fafc;border:1.5px solid #d9e4e4;border-radius:14px;padding:12px 16px;margin:8px 0}
+#hdsd .g-form div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed #cbd5e1;padding:7px 0;font-size:16.5px}
+#hdsd .g-form div:last-child{border:none}
+#hdsd .g-form span:last-child{color:#64748b;font-size:15px;text-align:right}
+#hdsd .g-req{color:#dc2626;font-weight:800}
+#hdsd{position:fixed;inset:0;z-index:9998;background:#f4f8f8;display:flex;flex-direction:column;color:#0f172a;font-family:var(--fb,system-ui,sans-serif)}
+#hdsd[hidden]{display:none}
+#hdsd .g-top{display:flex;align-items:center;gap:10px;background:#0f766e;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+#hdsd .g-top b{flex:1;font-size:18px;font-weight:800;color:#fff}
+#hdsd .g-top button{background:#fff;color:#0f766e;border:0;border-radius:10px;padding:8px 14px;font:800 14px var(--fb,system-ui)}
+#hdsd .g-tabs{display:flex;gap:6px;padding:10px 12px;background:#fff;border-bottom:1px solid #d9e4e4;overflow-x:auto}
+#hdsd .g-tabs button{flex:1 0 auto;padding:9px 14px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:#334155;font:700 14px var(--fb,system-ui);white-space:nowrap}
+#hdsd .g-tabs button.on{background:#0f766e;color:#fff;border-color:#0f766e}
+#hdsd .g-sc{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+#hdsd .g-page{width:100%;max-width:720px;margin:0 auto;background:transparent;padding:0}
+#hdsd .g-page[hidden]{display:none}
+#hdsd .g-wrap{padding:16px 14px 0}
+#hdsd p,#hdsd li{font-size:17px}
+@media(max-width:520px){#hdsd .g-two{grid-template-columns:1fr}#hdsd .g-card{padding:16px 15px}}
+.btn.help{background:#fff;color:var(--dk,#0f766e);border:1.5px solid var(--dk,#0f766e);white-space:nowrap}
+#login .btn.help{width:100%;margin-top:10px}
+input.ro{background:#f1f5f9!important;color:#475569;font-weight:600;cursor:default}
 </style></head><body>
 <div id="notes"></div><div id="pri"></div><div id="toast" hidden></div>
 <div id="ct"><a class="ph" id="ctp" hidden aria-label="Gọi cho quản lý">📞</a><a class="zl" id="ctz" target="_blank" rel="noopener" hidden aria-label="Nhắn Zalo cho quản lý">Zalo</a></div>
 
 
-<div id="idlg" hidden role="dialog" aria-modal="true" aria-labelledby="idt"><div class="ibox">
+<div id="hdsd" hidden role="dialog" aria-modal="true" aria-label="Hướng dẫn sử dụng"><div class="g-top"><b>📖 Hướng dẫn sử dụng</b><button type="button" id="hdx">✕ Đóng</button></div><div class="g-tabs"><button type="button" data-i="0">1. Cài app &amp; đăng nhập</button><button type="button" data-i="1">2. Đặt phòng</button><button type="button" data-i="2">3. Trong ngày</button></div><div class="g-sc"><div class="g-page"><div class="g-wrap">
+<div class="g-card"><h2><span class="g-num">1</span>Mở app</h2>
+<p>Mở trình duyệt trên điện thoại (<b>Safari</b> với iPhone, <b>Chrome</b> với Android) và vào địa chỉ:</p>
+<div class="g-url">phong-an.onrender.com</div>
+<div class="g-tip">Lần đầu trong ngày, app có thể mất khoảng <b>1 phút</b> mới hiện ra. Cứ chờ, đừng bấm liên tục.</div></div>
+
+<div class="g-card"><h2><span class="g-num">2</span>Cài lên màn hình chính</h2>
+<p>Cài một lần, sau này bấm biểu tượng <b>Về Nguồn</b> như một ứng dụng bình thường.</p>
+<div class="g-two">
+<div class="g-box"><h3>🍎 iPhone / iPad</h3><ol class="g-st">
+<li><i>1</i><span>Mở bằng <b>Safari</b></span></li>
+<li><i>2</i><span>Bấm nút <b>Chia sẻ</b> (hình ô vuông có mũi tên lên)</span></li>
+<li><i>3</i><span>Chọn <b>Thêm vào MH chính</b></span></li>
+<li><i>4</i><span>Bấm <b>Thêm</b></span></li></ol></div>
+<div class="g-box"><h3>🤖 Android</h3><ol class="g-st">
+<li><i>1</i><span>Mở bằng <b>Chrome</b></span></li>
+<li><i>2</i><span>Bấm nút xanh <span class="g-btn">⬇ Cài ứng dụng</span> trong app</span></li>
+<li><i>3</i><span>Bấm <b>Cài đặt</b></span></li>
+<li><i>4</i><span>Chưa thấy nút? Bấm <b>⋮</b> → <b>Cài đặt ứng dụng</b></span></li></ol></div>
+</div></div>
+
+<div class="g-card"><h2><span class="g-num">3</span>Đăng nhập</h2>
+<ol class="g-st">
+<li><i>1</i><span>Ô <b>Họ và tên</b>: gõ tên của bạn (ví dụ: <b>Nguyễn Văn A</b>)</span></li>
+<li><i>2</i><span>Ô <b>Mật khẩu</b>: nhập mật khẩu do quản lý gửi cho bạn</span></li>
+<li><i>3</i><span>Bấm <span class="g-btn">Đăng nhập hệ thống</span></span></li></ol>
+<div class="g-note"><b>Lưu ý:</b><br>• Mỗi tên chỉ đăng nhập được trên <b>một máy</b> cùng lúc.<br>• Ghi đúng tên của mình, vì tên này được lưu vào lịch sử đặt phòng.<br>• Không đưa mật khẩu cho người ngoài.<br>• Hết ca nhớ bấm <b>Đăng xuất</b> (nếu dùng chung máy).</div></div>
+</div></div><div class="g-page"><div class="g-wrap">
+<div class="g-card"><h2><span class="g-num">1</span>Đọc bảng phòng</h2>
+<p>Màn hình <b>ĐẶT PHÒNG</b> hiện tất cả phòng. Nhìn <b>màu</b> là biết tình trạng:</p>
+<div class="g-rooms">
+<div class="g-room g-gr"><div>PHÒNG 1</div><div class="g-s">TRỐNG</div><div class="g-t">Còn trống<br>(3–12 khách)</div></div>
+<div class="g-room g-or"><div>PHÒNG 2</div><div class="g-s">ĐÃ ĐẶT</div><div class="g-t">Chị Lan · 6 khách<br>Hẹn 18:30</div></div>
+<div class="g-room g-rd"><div>PHÒNG 3</div><div class="g-s">CÓ KHÁCH</div><div class="g-t">Anh Hùng · 8 khách<br>Vào 17:10</div></div></div>
+<p style="font-size:16.5px;color:#475569"><span class="g-pill" style="background:#10b981">Xanh</span> trống &nbsp; <span class="g-pill" style="background:#f59e0b;color:#3b2300">Cam</span> đã có người đặt, chờ khách đến &nbsp; <span class="g-pill" style="background:#ef4444">Đỏ</span> đang có khách</p></div>
+
+<div class="g-card"><h2><span class="g-num">2</span>Bấm nút để nhận khách</h2>
+<p>Bấm <span class="g-btn g-o">＋ ĐẶT PHÒNG / NHẬN KHÁCH</span>, điền thông tin:</p>
+<div class="g-form">
+<div><span>Số lượng khách <span class="g-req">*</span></span><span>bắt buộc phải nhập</span></div>
+<div><span>Tên khách</span><span>không bắt buộc</span></div>
+<div><span>Giờ đặt · SĐT · Ghi chú</span><span>nhập nếu có</span></div>
+<div><span>Chọn phòng</span><span>để <b>Ngẫu nhiên</b> hoặc chọn theo ý khách</span></div></div>
+<p style="font-size:16.5px;color:#475569">“Ngẫu nhiên” = app tự xếp phòng nhỏ trước, vừa số khách.</p></div>
+
+<div class="g-card"><h2><span class="g-num">3</span>Chọn nút theo tình huống</h2>
+<table class="g-tbl">
+<tr><td><b>Khách vào phòng ngay</b></td><td><span class="g-btn g-r">⚡ Xếp ngay</span></td></tr>
+<tr><td><b>Khách hẹn giờ sau</b><br>(nhập giờ lớn hơn giờ hiện tại)</td><td><span class="g-btn g-o">Đặt phòng</span></td></tr>
+<tr><td><b>Chưa có phòng phù hợp</b><br>hoặc khách chưa hẹn giờ</td><td><span class="g-btn g-w">⏳ Vào hàng chờ</span></td></tr>
+<tr><td><b>Khách tự đến, chưa đặt trước</b><br>(chỉ cần nhập số khách)</td><td><span class="g-btn g-r">🚶 KHÁCH ĐẾN THẲNG</span></td></tr>
+</table>
+<div class="g-note"><b>App sẽ hỏi lại hoặc báo khi:</b><br>• Khách ít mà phòng lớn → hỏi xác nhận, bạn đọc kỹ rồi mới đồng ý.<br>• <b>Phòng 9 và 15</b> (40–50 khách) mà thiếu khách → <b>liên hệ quản lý</b> trước khi xếp.</div></div>
+</div></div><div class="g-page"><div class="g-wrap">
+<div class="g-card"><h2><span class="g-num">1</span>Đến giờ hẹn</h2>
+<p>Ô phòng sẽ <b>nhấp nháy</b>. Bấm vào ô đó rồi chọn:</p>
+<table class="g-tbl">
+<tr><td>Khách đã đến</td><td><span class="g-btn g-g">✅ Khách đã đến</span></td></tr>
+<tr><td>Khách báo đến muộn</td><td><span class="g-btn g-o">⏱ Chờ thêm +30p</span></td></tr>
+<tr><td>Khách không đến</td><td><span class="g-btn g-r">❌ Khách không đến (hủy)</span></td></tr></table>
+<div class="g-note">Nếu không ai bấm, quá một khoảng thời gian quy định app sẽ <b>tự hủy</b> phòng và báo cho mọi người.</div></div>
+
+<div class="g-card"><h2><span class="g-num">2</span>Khi khách ăn xong</h2>
+<div class="g-flow"><span class="g-chip">Bấm vào ô đỏ</span><span class="g-arr">➜</span><span class="g-btn g-g">🏁 Hoàn thành</span></div>
+<p>Phòng trở về màu xanh và lượt khách được ghi vào lịch sử.<br>Khi app nhắc trả phòng ở thanh trên cùng, bấm <span class="g-btn g-g">✅ Xác nhận đã trả phòng</span>.</p></div>
+
+<div class="g-card"><h2><span class="g-num">3</span>Các việc hay gặp</h2>
+<table class="g-tbl" style="border-spacing:0 7px">
+<tr><td style="width:42%"><b>Sửa thông tin</b>, đổi phòng</td><td style="text-align:left;width:58%;font-size:16.5px">Bấm vào ô phòng → sửa → <span class="g-btn" style="font-size:14px;padding:3px 10px">💾 Lưu</span></td></tr>
+<tr><td><b>Hủy lượt đặt</b></td><td style="text-align:left;font-size:16.5px">Bấm vào ô phòng → <span class="g-btn g-w" style="font-size:14px;padding:3px 10px">✖ Hủy</span></td></tr>
+<tr><td><b>Ghép 2 ca</b> trong 1 phòng (Ca 1 / Ca 2)</td><td style="text-align:left;font-size:16.5px">Bấm vào ô đã đặt → <span class="g-btn g-o" style="font-size:14px;padding:3px 10px">➕ Xếp chồng/Ghép</span></td></tr>
+<tr><td><b>Khách chờ</b> (đến trước xếp trước)</td><td style="text-align:left;font-size:16.5px">Có phòng trống app sẽ báo → bấm <span class="g-btn g-g" style="font-size:14px;padding:3px 10px">Xếp</span> ở khung “Khách chờ”</td></tr>
+<tr><td><b>Thông báo</b></td><td style="text-align:left;font-size:16.5px">Mục <b>THÔNG BÁO</b>: số đỏ là việc cần xem</td></tr>
+</table></div>
+
+<div class="g-card" style="background:#0f766e;border-color:#0f766e"><h2 style="color:#fff">⭐ 5 điều cần nhớ</h2>
+<ul class="g-st" style="color:#fff">
+<li style="color:#fff"><i style="background:#fff;color:#0f766e">1</i><span style="color:#fff">Luôn nhập đúng <b>số lượng khách</b>.</span></li>
+<li style="color:#fff"><i style="background:#fff;color:#0f766e">2</i><span style="color:#fff">Khách vào là bấm ngay: <b>Có khách</b> / <b>Khách đã đến</b>.</span></li>
+<li style="color:#fff"><i style="background:#fff;color:#0f766e">3</i><span style="color:#fff">Khách ra là bấm <b>Hoàn thành</b> để phòng được trống lại.</span></li>
+<li style="color:#fff"><i style="background:#fff;color:#0f766e">4</i><span style="color:#fff">Phòng <b>9, 15</b> thiếu khách: hỏi quản lý trước.</span></li>
+<li style="color:#fff"><i style="background:#fff;color:#0f766e">5</i><span style="color:#fff">Không chắc cách làm: <b>gọi quản lý</b>, đừng đoán.</span></li></ul></div>
+</div></div></div></div><div id="idlg" hidden role="dialog" aria-modal="true" aria-labelledby="idt"><div class="ibox">
   <h3 id="idt">Cài ứng dụng lên điện thoại</h3>
   <p class="s">Mở thẳng từ màn hình chính như một ứng dụng riêng, không có thanh địa chỉ.</p>
   <div class="tabs"><button type="button" data-p="ios">iPhone / iPad</button><button type="button" data-p="and">Android</button></div>
@@ -241,10 +397,11 @@ body.r-sup #exp,body.r-sup #noshow,body.r-sup #cx,body.r-sup .x-cx,body.r-sup #m
   </form>
   <button type="button" class="btn w" id="lv" style="width:100%;margin-top:10px" hidden>👁 Xem phòng (không cần đăng nhập)</button>
   <button type="button" class="btn inst" hidden>⬇ Cài ứng dụng</button>
+  <button type="button" class="btn help">📖 Hướng dẫn sử dụng</button>
 </div>
 
 <div id="vw" hidden>
-  <div class="brand"><img src="/logo.png" alt=""><div class="brand-text"><h1>QUÁN ĂN GIA ĐÌNH VỀ NGUỒN</h1><span class="brand-sub">Tình trạng phòng hôm nay</span></div><span class="sp"></span><button type="button" class="btn inst" hidden aria-label="Cài ứng dụng">⬇<span class="it">&nbsp;Cài ứng dụng</span></button><button class="btn w" id="vx">← Đăng nhập</button></div>
+  <div class="brand"><img src="/logo.png" alt=""><div class="brand-text"><h1>QUÁN ĂN GIA ĐÌNH VỀ NGUỒN</h1><span class="brand-sub">Tình trạng phòng hôm nay</span></div><span class="sp"></span><button type="button" class="btn help" aria-label="Hướng dẫn sử dụng">📖<span class="it">&nbsp;Hướng dẫn</span></button><button type="button" class="btn inst" hidden aria-label="Cài ứng dụng">⬇<span class="it">&nbsp;Cài ứng dụng</span></button><button class="btn w" id="vx">← Đăng nhập</button></div>
   <main>
     <div class="bar">
       <div class="seg"><button class="btn w" id="vp" aria-label="Ngày trước">◀</button><input type="date" class="d" id="vd"><button class="btn w" id="vn" aria-label="Ngày sau">▶</button></div>
@@ -258,7 +415,7 @@ body.r-sup #exp,body.r-sup #noshow,body.r-sup #cx,body.r-sup .x-cx,body.r-sup #m
   <div class="brand">
     <img src="/logo.png" alt="Logo Về Nguồn">
     <div class="brand-text"><h1>QUÁN ĂN GIA ĐÌNH VỀ NGUỒN</h1><span class="brand-sub">Hệ thống điều phối phòng VIP &amp; đặt bàn trực tuyến</span></div>
-    <span class="sp"></span><button type="button" class="btn inst" hidden aria-label="Cài ứng dụng">⬇<span class="it">&nbsp;Cài ứng dụng</span></button><span id="who"></span><button class="btn w" id="out">Đăng xuất</button>
+    <span class="sp"></span><button type="button" class="btn help" aria-label="Hướng dẫn sử dụng">📖<span class="it">&nbsp;Hướng dẫn</span></button><button type="button" class="btn inst" hidden aria-label="Cài ứng dụng">⬇<span class="it">&nbsp;Cài ứng dụng</span></button><span id="who"></span><button class="btn w" id="out">Đăng xuất</button>
   </div>
   <nav>
     <button class="tab" data-t="mng">QUẢN LÝ</button>
@@ -373,8 +530,8 @@ window.assign=(id,p)=>act({type:'assign',id,room:$('#'+(p||'as')+id).value});
 window.cancelW=id=>confirm('Hủy khách chờ này?')&&act({type:'status',id,status:'Hủy'});
 // ---- cửa sổ
 const M=$('#modal'),MB=$('#mb'),closeM=()=>{M.hidden=true};window.closeM=closeM;M.onclick=e=>{if(e.target===M)closeM()};
-const fields=b=>`<label>Tên khách (không bắt buộc)</label><input id="m_n" value="${esc(b?.name)}"><label>Nhân viên booking <small>(bỏ trống = tên đăng nhập)</small></label><input id="m_s" placeholder="${esc(S.me.name)}" value="${esc(b?.ownerName)}"><label>Số lượng khách *</label><input id="m_g" type="number" min="1" max="50" value="${b?.guests||''}"><label>Giờ đặt <small>(khách chờ: bỏ trống nếu không hẹn giờ)</small></label><input id="m_t" type="time" value="${b&&(b.status!=='Hàng chờ'||b.timed)?b.time:''}"><label>SĐT (nếu có)</label><input id="m_p" value="${esc(b?.phone)}"><label>Ghi chú</label><textarea id="m_o" rows="2">${esc(b?.note)}</textarea>`;
-const val=()=>({name:$('#m_n').value,staff:$('#m_s').value,guests:$('#m_g').value,time:$('#m_t').value,phone:$('#m_p').value,note:$('#m_o').value});
+const fields=b=>`<label>Tên khách (không bắt buộc)</label><input id="m_n" value="${esc(b?.name)}"><label>Nhân viên booking <small>(tự động theo tài khoản đăng nhập)</small></label><input id="m_s" class="ro" value="${esc(b?.ownerName||S.me.name)}" readonly tabindex="-1"><label>Số lượng khách *</label><input id="m_g" type="number" min="1" max="50" value="${b?.guests||''}"><label>Giờ đặt <small>(khách chờ: bỏ trống nếu không hẹn giờ)</small></label><input id="m_t" type="time" value="${b&&(b.status!=='Hàng chờ'||b.timed)?b.time:''}"><label>SĐT (nếu có)</label><input id="m_p" value="${esc(b?.phone)}"><label>Ghi chú</label><textarea id="m_o" rows="2">${esc(b?.note)}</textarea>`;
+const val=()=>({name:$('#m_n').value,guests:$('#m_g').value,time:$('#m_t').value,phone:$('#m_p').value,note:$('#m_o').value});
 const go=async a=>{const r=await act(a);if(r&&r.ok)closeM()};
 window.openBook=(pre,waitOnly)=>{
  MB.innerHTML=`<h2>${waitOnly?'⏳ Thêm khách chờ':'＋ Đặt phòng / nhận khách'}</h2><label>Ngày</label><input id="m_d" type="date" value="${day}" min="${S.today}"><div class="hint" id="th"></div>${fields(null)}
@@ -419,9 +576,9 @@ function renderManage(force){if(!S)return;const g=document.activeElement;if(!for
 $('#newm').onclick=()=>openBook('');$('#mday').onchange=()=>renderManage(true);$('#mall').onchange=()=>renderManage(true);
 // ---- xếp chồng/ghép
 window.openStack=A=>{const lim=mn(A.time)-60,h2=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),td=A.date===S.today;
- MB.innerHTML=`<h2>➕ Xếp chồng/Ghép – ${A.room}</h2><div class="late-box">Khách A: <b>${esc(A.name)}</b> đặt <b>${A.time}</b> ngày ${fmt(A.date)}.<br>Khách ghép phải <b>CHECK-OUT chậm nhất ${h2(lim)}</b> (trước khách A 1 giờ).</div><label>Tên khách (không bắt buộc)</label><input id="s_n"><label>Nhân viên booking <small>(bỏ trống = tên đăng nhập)</small></label><input id="s_s" placeholder="${esc(S.me.name)}"><label>Số lượng khách *</label><input id="s_g" type="number" min="1" max="50"><label>Giờ check-in${td?' (bỏ trống nếu bấm "Check-in ngay")':''}</label><input id="s_i" type="time"><label>Giờ check-out *</label><input id="s_o" type="time" value="${h2(Math.max(0,lim))}"><label>SĐT</label><input id="s_p"><label>Ghi chú</label><textarea id="s_t" rows="2"></textarea>
+ MB.innerHTML=`<h2>➕ Xếp chồng/Ghép – ${A.room}</h2><div class="late-box">Khách A: <b>${esc(A.name)}</b> đặt <b>${A.time}</b> ngày ${fmt(A.date)}.<br>Khách ghép phải <b>CHECK-OUT chậm nhất ${h2(lim)}</b> (trước khách A 1 giờ).</div><label>Tên khách (không bắt buộc)</label><input id="s_n"><label>Nhân viên booking <small>(tự động theo tài khoản đăng nhập)</small></label><input id="s_s" class="ro" value="${esc(S.me.name)}" readonly tabindex="-1"><label>Số lượng khách *</label><input id="s_g" type="number" min="1" max="50"><label>Giờ check-in${td?' (bỏ trống nếu bấm "Check-in ngay")':''}</label><input id="s_i" type="time"><label>Giờ check-out *</label><input id="s_o" type="time" value="${h2(Math.max(0,lim))}"><label>SĐT</label><input id="s_p"><label>Ghi chú</label><textarea id="s_t" rows="2"></textarea>
  <div class="row">${td?'<button class="btn r" id="s_now">⚡ Check-in ngay</button>':''}<button class="btn o" id="s_bk">Đặt trước</button><button class="btn w" onclick="closeM()">Đóng</button></div>`;
- const v=m=>({type:'stack',on:A.id,mode:m,name:$('#s_n').value,staff:$('#s_s').value,guests:$('#s_g').value,time:$('#s_i').value,out:$('#s_o').value,phone:$('#s_p').value,note:$('#s_t').value});
+ const v=m=>({type:'stack',on:A.id,mode:m,name:$('#s_n').value,guests:$('#s_g').value,time:$('#s_i').value,out:$('#s_o').value,phone:$('#s_p').value,note:$('#s_t').value});
  $('#s_bk').onclick=()=>go(v('book'));if($('#s_now'))$('#s_now').onclick=()=>go(v('now'));M.hidden=false};
 // ---- tab THÔNG BÁO
 function renderAlerts(){const A=S.alerts||[],P=A.filter(a=>a.pri);$('#bdg').textContent=A.length;$('#bdg').hidden=!A.length;document.title=(A.length?'('+A.length+') ':'')+'Về Nguồn – Đặt phòng';
@@ -465,13 +622,14 @@ function renderCfg(){if(!S||!isAdmin())return;const s=S.settings,t=s.theme||{};w
 <div class="fr"><span>Nhân viên <small style="font-weight:500;color:#64748b">${S.staffSet?'· đã cấp':'· CHƯA cấp – nhân viên chưa đăng nhập được'}</small></span><input id="c_st" autocomplete="off" placeholder="${S.staffSet?'Nhập mật khẩu mới để đổi':'Nhập mật khẩu để cấp'}"><button class="btn w" id="c_st_r" type="button">🎲 Tạo ngẫu nhiên</button>${S.staffSet?'<button class="btn w" id="c_st_x" type="button">Tắt</button>':''}</div>
 <div class="fr"><span>Supervisor <small style="font-weight:500;color:#64748b">${S.supSet?'· đã cấp':'· CHƯA cấp'}</small></span><input id="c_sp" autocomplete="off" placeholder="${S.supSet?'Nhập mật khẩu mới để đổi':'Nhập mật khẩu để cấp'}"><button class="btn w" id="c_sp_r" type="button">🎲 Tạo ngẫu nhiên</button>${S.supSet?'<button class="btn w" id="c_sp_x" type="button">Tắt</button>':''}</div>
 <div class="fr"><span style="flex:1 1 100%;font-weight:500;color:#64748b;font-size:12px">Mật khẩu tối thiểu 4 ký tự, được lưu dạng mã hóa (không xem lại được) – hãy ghi lại trước khi bấm Lưu. Đổi mật khẩu sẽ tự đăng xuất những người đang dùng mật khẩu cũ.</span></div>
+<div class="fr"><span id="c_pwh" style="flex:1;font-weight:600;color:#64748b;font-size:13px">Chưa có thay đổi</span><button class="btn" id="c_pws" type="button" disabled>💾 Lưu mật khẩu</button></div>
 </div></div>
 <div class="box"><h3>📞 Liên hệ · 👁 Viewer</h3><div class="i form">
 <label class="fr"><span>Số điện thoại gọi quản lý</span><input id="c_ph" value="${esc(s.phone||'')}" inputmode="tel" placeholder="0xxxxxxxxx"></label>
 <label class="fr"><span>Zalo (link hoặc số điện thoại)</span><input id="c_zl" value="${esc(s.zalo||'')}" placeholder="https://zalo.me/0xxxxxxxxx"></label>
 <label class="fr chk"><input type="checkbox" id="c_vw"><span>👁 Cho phép Viewer xem phòng không cần đăng nhập</span></label>
 <label class="fr chk"><input type="checkbox" id="c_vd"><span>Viewer xem được thông tin trong phòng (tên khách, số khách, giờ, ghi chú – không hiện SĐT)</span></label>
-<div class="fr"><button class="btn" id="c_s0">💾 Lưu mật khẩu &amp; liên hệ</button></div></div></div>
+<div class="fr"><button class="btn" id="c_s0">💾 Lưu liên hệ &amp; Viewer</button></div></div></div>
 <div class="box"><h3>🔒 Khóa thao tác · 🛠 Bảo trì · 🚪 Đăng xuất</h3><div class="i form">
 <label class="fr"><span>Quyền thao tác trên phòng (đặt, sửa, nhận khách, hủy…)</span><select id="c_lock"><option value="all">Mọi người</option><option value="admin">Chỉ Admin</option></select></label>
 <label class="fr chk"><input type="checkbox" id="c_mt"><span>🛠 Tạm đóng web để bảo trì (chỉ Admin vào được)</span></label>
@@ -489,7 +647,15 @@ function renderCfg(){if(!S||!isAdmin())return;const s=S.settings,t=s.theme||{};w
  const rnd=()=>{const A='abcdefghjkmnpqrstuvwxyz23456789';let p='';const u=new Uint32Array(6);crypto.getRandomValues(u);u.forEach(n=>p+=A[n%A.length]);return p};
  $('#c_st_r').onclick=()=>{$('#c_st').value=rnd();$('#c_st').select()};$('#c_sp_r').onclick=()=>{$('#c_sp').value=rnd();$('#c_sp').select()};
  [['c_st_x','staffClear','Nhân viên'],['c_sp_x','supClear','Supervisor']].forEach(([id,f,w])=>{const e=$('#'+id);if(e)e.onclick=async()=>{if(!confirm('Tắt tài khoản '+w+'? Những người đang đăng nhập sẽ bị đăng xuất và không đăng nhập lại được cho đến khi bạn cấp mật khẩu mới.'))return;const r=await act({type:'settings',[f]:1});if(r&&r.ok){toast('Đã tắt tài khoản '+w);renderCfg()}}});
- $('#c_s0').onclick=async()=>{const st=$('#c_st').value.trim(),sp=$('#c_sp').value.trim();const r=await act({type:'settings',phone:$('#c_ph').value,zalo:$('#c_zl').value,staffPw:st,supPw:sp,viewOpen:$('#c_vw').checked,viewDetail:$('#c_vd').checked});if(r&&r.ok){toast(st||sp?'Đã lưu – nhớ gửi mật khẩu mới cho nhân viên':'Đã lưu');renderCfg()}};
+ const pwVal=()=>[$('#c_st').value.trim(),$('#c_sp').value.trim()];
+ const pwDirty=()=>{const d=pwVal().some(Boolean);$('#c_pws').disabled=!d;const h=$('#c_pwh');h.textContent=d?'● Có thay đổi chưa lưu – bấm Lưu mật khẩu':'Chưa có thay đổi';h.style.color=d?'#b45309':'#64748b'};
+ ['c_st','c_sp'].forEach(id=>{const e=$('#'+id);e.addEventListener('input',pwDirty);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();$('#c_pws').click()}})});
+ ['c_st_r','c_sp_r'].forEach(id=>{const e=$('#'+id);if(e)e.addEventListener('click',()=>setTimeout(pwDirty,0))});
+ $('#c_pws').onclick=async()=>{const [st,sp]=pwVal();if(!st&&!sp){toast('Chưa nhập mật khẩu mới');return}
+  if(((st&&S.staffSet)||(sp&&S.supSet))&&!confirm('Đổi mật khẩu sẽ đăng xuất những người đang dùng mật khẩu cũ. Tiếp tục?'))return;
+  const b=$('#c_pws');b.disabled=true;const r=await act({type:'settings',staffPw:st,supPw:sp});
+  if(r&&r.ok){toast('Đã lưu mật khẩu – nhớ gửi mật khẩu mới cho '+(st&&sp?'nhân viên và Supervisor':st?'nhân viên':'Supervisor'));renderCfg()}else pwDirty()};
+ $('#c_s0').onclick=async()=>{const r=await act({type:'settings',phone:$('#c_ph').value,zalo:$('#c_zl').value,viewOpen:$('#c_vw').checked,viewDetail:$('#c_vd').checked});if(r&&r.ok)toast(pwVal().some(Boolean)?'Đã lưu liên hệ. Mật khẩu CHƯA lưu – bấm "Lưu mật khẩu" ở khung phía trên':'Đã lưu')};
  $('#c_lock').value=s.lock||'all';$('#c_mt').checked=!!s.maint;$('#c_mm').value=s.maintMsg||'';
  $('#c_s1').onclick=async()=>{const r=await act({type:'settings',lock:$('#c_lock').value,maint:$('#c_mt').checked,maintMsg:$('#c_mm').value});if(r&&r.ok)toast('Đã lưu')};
  $('#c_kick').onclick=async()=>{if(confirm('Buộc đăng xuất TẤT CẢ nhân viên?')){const r=await act({type:'settings',kick:1});if(r&&r.ok)toast('Đã đăng xuất mọi nhân viên')}};
@@ -507,8 +673,18 @@ $('#exp').onclick=async()=>{const r=await api('/api/export');const u=URL.createO
 $('#saveS').onclick=async()=>{const r=await act({type:'settings',hold:$('#hold').value,maxUsers:$('#maxu').value});if(r.ok)toast('Đã lưu cài đặt')};
 $('#clean').onchange=e=>{const v=e.target.value;e.target.value='';if(!v)return;const deep=v==='deep';
  if(confirm(deep?'DỌN DẸP SÂU: xóa TOÀN BỘ lượt đặt phòng, khách chờ và lịch sử. Không thể hoàn tác!':'Xóa lịch sử đã chọn? Không thể hoàn tác.')&&(!deep||prompt('Gõ XOA để xác nhận dọn dẹp sâu:')==='XOA'))act({type:'cleanup',scope:v})};
-fetch('/version',{cache:'no-store'}).then(r=>r.json()).then(v=>{const e=$('#ver');if(v.server!==13||v.page!==13){e.style.color='#D93025';e.style.fontWeight='bold';e.textContent=`⚠ Phiên bản không khớp: trang 13 · máy chủ ${v.server} · file giao diện ${v.page}. Hãy kiểm tra lại các file trên GitHub rồi Deploy lại trên Render.`}else e.textContent='Phiên bản 13 · đã cập nhật đầy đủ'}).catch(()=>{const e=$('#ver');e.style.color='#D93025';e.style.fontWeight='bold';e.textContent='⚠ Máy chủ đang chạy BẢN CŨ (chưa có /version): file server.js trên GitHub chưa được cập nhật hoặc Render chưa Deploy bản mới.'});
+fetch('/version',{cache:'no-store'}).then(r=>r.json()).then(v=>{const e=$('#ver');if(v.server!==15||v.page!==15){e.style.color='#D93025';e.style.fontWeight='bold';e.textContent=`⚠ Phiên bản không khớp: trang 15 · máy chủ ${v.server} · file giao diện ${v.page}. Hãy kiểm tra lại các file trên GitHub rồi Deploy lại trên Render.`}else e.textContent='Phiên bản 15 · đã cập nhật đầy đủ'}).catch(()=>{const e=$('#ver');e.style.color='#D93025';e.style.fontWeight='bold';e.textContent='⚠ Máy chủ đang chạy BẢN CŨ (chưa có /version): file server.js trên GitHub chưa được cập nhật hoặc Render chưa Deploy bản mới.'});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js');
+/* ---- Hướng dẫn sử dụng ---- */
+(()=>{const o=document.getElementById('hdsd'),pg=[...o.querySelectorAll('.g-page')],tb=[...o.querySelectorAll('.g-tabs button')],sc=o.querySelector('.g-sc');
+  const go=i=>{pg.forEach((p,k)=>p.hidden=k!==i);tb.forEach((b,k)=>b.classList.toggle('on',k===i));sc.scrollTop=0;tb[i].scrollIntoView({inline:'center',block:'nearest'})};
+  tb.forEach((b,k)=>b.onclick=()=>go(k));
+  const close=()=>{o.hidden=true;document.body.style.overflow=''};
+  document.getElementById('hdx').onclick=close;
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!o.hidden)close()});
+  document.querySelectorAll('.btn.help').forEach(b=>b.onclick=()=>{go(0);o.hidden=false;document.body.style.overflow='hidden'});
+})();
+
 /* ---- Cài ứng dụng (PWA): Android/Chrome có hộp cài sẵn; iPhone chỉ có thể hướng dẫn "Thêm vào MH chính" ---- */
 (()=>{
   const SH=`<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>`;
